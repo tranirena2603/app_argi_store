@@ -1,0 +1,28 @@
+{
+    "name": "agri-store/management-system",
+    "description": "He thong quan ly cua hang vat tu nong nghiep AGRI STORE (ERP / POS / Quan ly kho FEFO)",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-mbstring": "*",
+        "ext-json": "*",
+        "ext-fileinfo": "*"
+    },
+    "suggest": {
+        "phpoffice/phpspreadsheet": "Xuat bao cao ton kho, doanh thu, cong no ra dinh dang Excel (.xlsx)",
+        "dompdf/dompdf": "Xuat hoa don ban hang va bao cao ra dinh dang PDF"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}

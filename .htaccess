@@ -1,0 +1,25 @@
+# Bao ve thu muc goc: chi cho phep truy cap ung dung thong qua thu muc public/
+Options -Indexes
+
+# Chan truy cap truc tiep cac file an (.env, .htaccess, .git...) tru .well-known
+<FilesMatch "^\.(?!well-known)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Chan truy cap truc tiep cac file nhay cam va thu muc noi bo (bao gom ca thu muc cu neu con ton tai)
+    RewriteRule ^(\.env|\.git|composer\.(json|lock)|README\.md|app/|config/|database/|docs/|routes/|storage/|vendor/|Controllers/|Core/|Middelware/|models/|Views/) - [F,L,NC]
+
+    # Tranh lap vo tan khi da nam trong /public/ (ho tro ca VirtualHost va subfolder)
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteCond %{REQUEST_URI} !/public/ [NC]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

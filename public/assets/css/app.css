@@ -1,0 +1,398 @@
+:root {
+    --agri-primary: #15803d;
+    --agri-primary-dark: #14532d;
+    --agri-primary-light: #dcfce7;
+    --agri-accent: #d97706;
+    --agri-sidebar-bg: #0f2e1f;
+    --agri-sidebar-hover: rgba(255, 255, 255, 0.08);
+    --agri-sidebar-active: #16a34a;
+    --agri-body-bg: #f3f6f4;
+    --agri-sidebar-width: 264px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--agri-body-bg);
+    color: #1f2937;
+    font-size: 0.925rem;
+}
+
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.app-sidebar {
+    width: var(--agri-sidebar-width);
+    background: linear-gradient(180deg, #113624 0%, var(--agri-sidebar-bg) 100%);
+    color: #d1fae5;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1040;
+    transition: transform 0.25s ease;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar-brand {
+    padding: 1.15rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sidebar-brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #22c55e, #15803d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.75rem 0.75rem 1.5rem;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+}
+
+.sidebar-section-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(209, 250, 229, 0.55);
+    padding: 0.9rem 0.75rem 0.35rem;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: 8px;
+    color: rgba(236, 253, 245, 0.86);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 2px;
+    transition: all 0.15s ease;
+}
+
+.sidebar-link i {
+    font-size: 1.05rem;
+    width: 20px;
+    text-align: center;
+    opacity: 0.9;
+}
+
+.sidebar-link:hover {
+    background-color: var(--agri-sidebar-hover);
+    color: #ffffff;
+}
+
+.sidebar-link.active {
+    background: linear-gradient(90deg, #16a34a 0%, #15803d 100%);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(22, 163, 74, 0.35);
+}
+
+/* Main Content */
+.app-main {
+    flex: 1;
+    margin-left: var(--agri-sidebar-width);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: margin-left 0.25s ease;
+}
+
+.app-navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0.75rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.app-content {
+    flex: 1;
+    padding: 1.5rem;
+}
+
+.app-footer {
+    background-color: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    padding: 0.85rem 1.5rem;
+    font-size: 0.82rem;
+    color: #6b7280;
+}
+
+/* Cards & KPI */
+.card {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid #f1f5f9;
+    padding: 0.95rem 1.25rem;
+    font-weight: 600;
+}
+
+.kpi-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+.kpi-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+.bg-agri-soft {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.bg-amber-soft {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.bg-blue-soft {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.bg-red-soft {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.bg-teal-soft {
+    background-color: #ccfbf1;
+    color: #0f766e;
+}
+
+/* Nút đăng nhập */
+.btn-agri {
+    background: linear-gradient(135deg, #17613b 0%, #0f5132 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px !important;
+
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    box-shadow: 0 3px 8px rgba(15, 81, 50, 0.18);
+
+    transition: all 0.25s ease;
+}
+
+/* Hover */
+.btn-agri:hover {
+    background: linear-gradient(135deg, #21834f 0%, #17613b 100%);
+    color: #ffffff;
+
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(15, 81, 50, 0.25);
+}
+
+/* Khi nhấn */
+.btn-agri:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(15, 81, 50, 0.2);
+}
+
+/* Focus */
+.btn-agri:focus-visible {
+    outline: 3px solid rgba(33, 131, 79, 0.25);
+    outline-offset: 3px;
+}
+
+/* Icon */
+.btn-agri i {
+    font-size: 17px;
+    vertical-align: -1px;
+}
+
+/*
+.btn-agri {
+    background-color: var(--agri-primary);
+    border-color: var(--agri-primary);
+    color: #fff;
+}
+
+.btn-agri:hover,
+.btn-agri:focus {
+    background-color: var(--agri-primary-dark);
+    border-color: var(--agri-primary-dark);
+    color: #fff;
+}
+*/
+.table> :not(caption)>*>* {
+    padding: 0.7rem 0.85rem;
+    vertical-align: middle;
+}
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 1035;
+}
+
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+    }
+
+    body.sidebar-open .app-sidebar {
+        transform: translateX(0);
+    }
+
+    body.sidebar-open .sidebar-backdrop {
+        display: block;
+    }
+
+    .app-main {
+        margin-left: 0;
+    }
+}
+
+/* Login Page */
+.auth-page {
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, #166534 0%, #0f2e1f 55%, #091d14 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.auth-card {
+    max-width: 960px;
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+}
+
+.auth-hero {
+    background: linear-gradient(155deg, #15803d 0%, #0f3d24 100%);
+    color: #ecfdf5;
+}
+
+/* Label */
+.login-field .form-label {
+    font-size: 14px;
+    color: #263b30;
+    margin-bottom: 9px;
+}
+
+/* Input group */
+.modern-input {
+    height: 54px;
+    border: 1px solid #dce5df;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    transition: all 0.25s ease;
+}
+
+/* Focus toàn bộ input */
+.modern-input:focus-within {
+    border-color: #16834a;
+    box-shadow: 0 0 0 4px rgba(22, 131, 74, 0.10);
+}
+
+/* Icon bên trái */
+.modern-input .input-group-text {
+    border: none;
+    background: #f7faf8;
+    color: #718078;
+    padding: 0 17px;
+    font-size: 18px;
+    transition: all 0.25s ease;
+}
+
+/* Icon đổi màu khi focus */
+.modern-input:focus-within .input-group-text {
+    color: #16834a;
+    background: #f0f8f3;
+}
+
+/* Ô nhập liệu */
+.modern-input .form-control {
+    height: 52px;
+    border: none;
+    box-shadow: none !important;
+    padding: 0 12px;
+    font-size: 15px;
+    color: #263b30;
+    background: #fff;
+}
+
+/* Placeholder */
+.modern-input .form-control::placeholder {
+    color: #a0aaa4;
+    font-size: 14px;
+}
+
+/* Nút hiện mật khẩu */
+.modern-input .password-toggle {
+    border: none;
+    background: #fff;
+    color: #84928a;
+    padding: 0 18px;
+    font-size: 18px;
+    transition: all 0.2s ease;
+}
+
+.modern-input .password-toggle:hover {
+    color: #16834a;
+    background: #f5faf6;
+}
+
+/* Loại bỏ viền khi click nút */
+.modern-input .password-toggle:focus {
+    box-shadow: none;
+    outline: none;
+}

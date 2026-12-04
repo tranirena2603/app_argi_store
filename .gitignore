@@ -1,0 +1,31 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Composer dependencies
+/vendor/
+composer.phar
+
+# Uploaded user files
+/public/uploads/*
+!/public/uploads/.gitkeep
+!/public/uploads/products/
+/public/uploads/products/*
+!/public/uploads/products/.gitkeep
+
+# Logs, backups, exports
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/backups/*
+!/storage/backups/.gitkeep
+/storage/exports/*
+!/storage/exports/.gitkeep
+
+# IDE & OS files
+.idea/
+.vscode/
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+desktop.ini

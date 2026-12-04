@@ -18,18 +18,22 @@ $isDebug = (bool) env_val('APP_DEBUG', false);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
     <title>Đăng nhập | <?= e($appName) ?></title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="<?= e(asset('assets/css/app.css')) ?>" rel="stylesheet">
+    <link href="<?= e(asset('assets/css/app.css')) ?>?v=20261204" rel="stylesheet">
 </head>
 
 <body class="auth-page">
 
     <div class="auth-card bg-white row g-0">
+
+        <!-- Cột giới thiệu -->
         <div class="col-lg-5 auth-hero p-4 p-md-5 d-flex flex-column justify-content-between">
             <div>
                 <div class="d-flex align-items-center gap-3 mb-4">
@@ -37,6 +41,7 @@ $isDebug = (bool) env_val('APP_DEBUG', false);
                         style="width: 48px; height: 48px;">
                         <i class="bi bi-flower1 fs-3 text-white"></i>
                     </div>
+
                     <div>
                         <div class="fw-bold fs-4 lh-1">AGRI STORE</div>
                         <small class="text-white-50">ERP · POS · Kho FEFO</small>
@@ -44,6 +49,7 @@ $isDebug = (bool) env_val('APP_DEBUG', false);
                 </div>
 
                 <h2 class="h4 fw-bold mb-3">Quản lý Cửa hàng Vật tư Nông nghiệp Toàn diện</h2>
+
                 <p class="text-white-50 small mb-4">
                     Số hóa quy trình bán hàng đa đơn vị tính, kiểm soát lô sản xuất &amp; hạn sử dụng FEFO,
                     theo dõi công nợ mùa vụ và sổ quỹ tiền mặt minh bạch.
@@ -73,7 +79,9 @@ $isDebug = (bool) env_val('APP_DEBUG', false);
             </div>
         </div>
 
+        <!-- Cột đăng nhập -->
         <div class="col-lg-7 p-4 p-md-5 d-flex flex-column justify-content-center">
+
             <div class="mb-4">
                 <h1 class="h4 fw-bold text-dark mb-1">Đăng nhập hệ thống</h1>
                 <p class="text-muted small mb-0">Nhập tài khoản nhân viên để bắt đầu ca làm việc</p>
@@ -106,9 +114,7 @@ $isDebug = (bool) env_val('APP_DEBUG', false);
                 </div>
 
                 <div class="mb-4 login-field">
-                    <label for="password" class="form-label fw-semibold">
-                        Mật khẩu
-                    </label>
+                    <label for="password" class="form-label fw-semibold">Mật khẩu</label>
 
                     <div class="input-group modern-input">
                         <span class="input-group-text">
@@ -119,66 +125,125 @@ $isDebug = (bool) env_val('APP_DEBUG', false);
                             placeholder="Nhập mật khẩu" required>
 
                         <button class="btn password-toggle" type="button" id="togglePasswordBtn"
-                            title="Hiện/Ẩn mật khẩu">
+                            title="Hiện/Ẩn mật khẩu" aria-label="Hiện/Ẩn mật khẩu">
                             <i class="bi bi-eye"></i>
                         </button>
                     </div>
                 </div>
-                <button type="submit" class="btn btn-agri w-100 py-2 fw-semibold">
-                    <i class="bi bi-box-arrow-in-right me-1"></i> Đăng nhập
+
+                <button type="submit" class="btn w-100 py-3 fw-bold login-submit">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>
+                    Đăng nhập hệ thống
+                    <i class="bi bi-arrow-right ms-2 login-arrow"></i>
                 </button>
             </form>
 
             <?php if ($isDebug): ?>
-                <div class="mt-4 pt-3 border-top">
-                    <div class="small text-muted fw-semibold mb-2">
-                        <i class="bi bi-info-circle me-1 text-success"></i>Tài khoản kiểm thử nhanh (Mật khẩu:
-                        <code>password</code>):
-                    </div>
-                    <div class="d-flex flex-wrap gap-1">
-                        <?php
-                        $demoUsers = [
-                            ['admin', 'Admin'],
-                            ['quanly', 'Quản lý'],
-                            ['banhang', 'Bán hàng'],
-                            ['thukho', 'Thủ kho'],
-                            ['ketoan', 'Kế toán'],
-                        ];
-                        foreach ($demoUsers as [$u, $label]):
-                        ?>
-                            <button type="button" class="btn btn-outline-success btn-sm quick-login-btn"
-                                data-username="<?= e($u) ?>">
-                                <?= e($label) ?> (<?= e($u) ?>)
+                <?php if ($isDebug): ?>
+                    <div class="demo-login-section mt-4">
+                        <div class="demo-login-header" data-bs-toggle="collapse" data-bs-target="#quickAccessContent"
+                            aria-expanded="false" aria-controls="quickAccessContent">
+                            <span class="demo-login-heading mb-0">
+                                <span class="demo-icon">
+                                    <i class="bi bi-lightning-charge-fill"></i>
+                                </span>
+                                <span>
+                                    <span class="demo-title d-block">Truy cập nhanh</span>
+                                    <span class="demo-subtitle d-block">Chọn tài khoản để điền nhanh thông tin đăng nhập</span>
+                                </span>
+                            </span>
+
+                            <button type="button" class="demo-toggle-btn" aria-label="Đóng hoặc mở truy cập nhanh">
+                                <i class="bi bi-chevron-up"></i>
                             </button>
-                        <?php endforeach; ?>
+                        </div>
+
+                        <div class="collapse" id="quickAccessContent">
+                            <div class="pt-3">
+                                <div class="demo-password">
+                                    <i class="bi bi-key-fill"></i>
+                                    <span>Mật khẩu dùng thử mặc định:</span>
+                                    <code>password</code>
+                                </div>
+
+                                <div class="demo-account-grid">
+                                    <?php
+                                    $demoUsers = [
+                                        ['admin', 'Admin', 'bi-shield-lock-fill', 'admin'],
+                                        ['quanly', 'Quản lý', 'bi-person-workspace', 'manager'],
+                                        ['banhang', 'Bán hàng', 'bi-cart-check-fill', 'sales'],
+                                        ['thukho', 'Thủ kho', 'bi-box-seam-fill', 'warehouse'],
+                                        ['ketoan', 'Kế toán', 'bi-calculator-fill', 'accountant'],
+                                    ];
+
+                                    foreach ($demoUsers as [$u, $label, $icon, $role]):
+                                    ?>
+                                        <button type="button" class="demo-account-btn" data-username="<?= e($u) ?>">
+                                            <span class="demo-account-icon <?= e($role) ?>">
+                                                <i class="bi <?= e($icon) ?>"></i>
+                                            </span>
+
+                                            <span class="demo-account-info">
+                                                <span class="demo-account-name"><?= e($label) ?></span>
+                                                <span class="demo-account-user"><?= e($u) ?></span>
+                                            </span>
+
+                                            <i class="bi bi-arrow-up-right demo-account-arrow"></i>
+                                        </button>
+                                    <?php endforeach; ?>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="demo-footer">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Tài khoản chỉ hiển thị trong môi trường phát triển.
+                        </div>
                     </div>
-                </div>
+                <?php endif; ?>
             <?php endif; ?>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
     <script>
         (function() {
             const pwdInput = document.getElementById('password');
             const toggleBtn = document.getElementById('togglePasswordBtn');
+            const usernameInput = document.getElementById('username');
+
+            // Hiện / ẩn mật khẩu
             if (toggleBtn && pwdInput) {
                 toggleBtn.addEventListener('click', function() {
-                    const isPwd = pwdInput.type === 'password';
-                    pwdInput.type = isPwd ? 'text' : 'password';
-                    toggleBtn.innerHTML = isPwd ? '<i class="bi bi-eye-slash"></i>' :
+                    const isPassword = pwdInput.type === 'password';
+
+                    pwdInput.type = isPassword ? 'text' : 'password';
+                    toggleBtn.innerHTML = isPassword ?
+                        '<i class="bi bi-eye-slash"></i>' :
                         '<i class="bi bi-eye"></i>';
                 });
             }
 
-            document.querySelectorAll('.quick-login-btn').forEach(function(btn) {
+            // Chọn tài khoản dùng thử
+            document.querySelectorAll('.demo-account-btn').forEach(function(btn) {
                 btn.addEventListener('click', function() {
-                    document.getElementById('username').value = btn.dataset.username || '';
-                    document.getElementById('password').value = 'password';
+                    if (usernameInput) {
+                        usernameInput.value = btn.dataset.username || '';
+                    }
+
+                    if (pwdInput) {
+                        pwdInput.value = 'password';
+                    }
+
+                    if (usernameInput) {
+                        usernameInput.focus();
+                    }
                 });
             });
         })();
     </script>
+
 </body>
 
 </html>

@@ -62,3 +62,15 @@
         });
     });
 })();
+const quickAccess = document.getElementById('quickAccessContent');
+const quickAccessHeader = document.querySelector('.demo-login-header');
+
+if (quickAccess && quickAccessHeader) {
+    quickAccess.addEventListener('show.bs.collapse', () => {
+        quickAccessHeader.setAttribute('aria-expanded', 'true');
+    });
+
+    quickAccess.addEventListener('hide.bs.collapse', () => {
+        quickAccessHeader.setAttribute('aria-expanded', 'false');
+    });
+}

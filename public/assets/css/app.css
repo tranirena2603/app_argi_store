@@ -210,7 +210,7 @@ body {
 
 /* Nút đăng nhập */
 .btn-agri {
-    background: linear-gradient(135deg, #17613b 0%, #0f5132 100%);
+    background: linear-gradient(135deg, #208a40 0%, #06561c 100%);
     color: #ffffff;
     border: none;
     border-radius: 9px;
@@ -395,4 +395,356 @@ body {
 .modern-input .password-toggle:focus {
     box-shadow: none;
     outline: none;
+}
+
+
+/* ==========================================
+   MODERN LOGIN BUTTON
+========================================== */
+
+.login-submit {
+    position: relative;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #15a05a, #075b36);
+    color: #fff;
+    font-size: 15px;
+    letter-spacing: 0.2px;
+    box-shadow: 0 5px 14px rgba(16, 115, 66, 0.18);
+    transition: all 0.25s ease;
+}
+
+.login-submit:hover {
+    background: linear-gradient(135deg, #116f40, #064c2d);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16, 115, 66, 0.25);
+}
+
+.login-submit:active {
+    transform: translateY(0);
+}
+
+.login-arrow {
+    transition: transform 0.25s ease;
+}
+
+.login-submit:hover .login-arrow {
+    transform: translateX(4px);
+}
+
+
+/* ==========================================
+   QUICK DEMO LOGIN
+========================================== */
+
+.demo-login-section {
+    padding: 20px;
+    background: #f8fbf9;
+    border: 1px solid #e4eee8;
+    border-radius: 14px;
+    position: relative;
+}
+
+.demo-login-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.demo-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #e2f4e9;
+    color: #13834c;
+    font-size: 19px;
+}
+
+.demo-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #173d2b;
+}
+
+.demo-subtitle {
+    font-size: 11.5px;
+    color: #829087;
+    margin-top: 2px;
+}
+
+
+/* PASSWORD LABEL */
+
+.demo-password {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 9px 12px;
+    margin-bottom: 13px;
+    background: #fff;
+    border: 1px dashed #cbded2;
+    border-radius: 8px;
+    color: #687b70;
+    font-size: 12px;
+}
+
+.demo-password>i {
+    color: #16834c;
+    font-size: 14px;
+}
+
+.demo-password code {
+    padding: 3px 8px;
+    background: #e9f7ee;
+    color: #087342;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 5px;
+}
+
+
+/* ACCOUNT GRID */
+
+.demo-account-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.demo-account-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #e5ece7;
+    border-radius: 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.demo-account-btn:hover {
+    background: #f0faf3;
+    border-color: #77bd91;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(20, 100, 55, 0.08);
+}
+
+.demo-account-btn:active {
+    transform: scale(0.98);
+}
+
+.demo-account-icon {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+.demo-account-icon.admin {
+    background: #e9edff;
+    color: #5269cf;
+}
+
+.demo-account-icon.manager {
+    background: #e6f4ff;
+    color: #2583c5;
+}
+
+.demo-account-icon.sales {
+    background: #fff1e5;
+    color: #e58b36;
+}
+
+.demo-account-icon.warehouse {
+    background: #e6f6ed;
+    color: #19965a;
+}
+
+.demo-account-icon.accountant {
+    background: #f2eaff;
+    color: #9362c7;
+}
+
+.demo-account-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.demo-account-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #263d30;
+}
+
+.demo-account-user {
+    font-size: 11px;
+    color: #98a49c;
+    margin-top: 2px;
+}
+
+.demo-account-arrow {
+    color: #b3c4b9;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.demo-account-btn:hover .demo-account-arrow {
+    color: #13834c;
+    transform: translate(2px, -2px);
+}
+
+
+/* FOOTER */
+
+.demo-footer {
+    margin-top: 14px;
+    padding-top: 11px;
+    border-top: 1px solid #e6eee9;
+    color: #98a49c;
+    font-size: 10.5px;
+}
+
+.demo-footer i {
+    color: #16834c;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    .demo-login-section {
+        padding: 14px;
+    }
+
+    .demo-account-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Header truy cập nhanh */
+.demo-login-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+}
+
+.demo-toggle-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: #f0fdfa;
+    color: #0D9488;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.demo-toggle-btn:hover {
+    background: #ccfbf1;
+}
+
+/* Xoay mũi tên khi đóng/mở */
+.demo-toggle-btn i {
+    transition: transform 0.25s ease;
+}
+
+.demo-login-header[aria-expanded="false"] .demo-toggle-btn i {
+    transform: rotate(180deg);
+}
+
+/* =================================
+   FIX TRUY CẬP NHANH
+================================= */
+
+/* Khu vực chứa các nút */
+.demo-account-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+
+    width: 100% !important;
+    max-width: none !important;
+    flex: 1 1 100% !important;
+}
+
+/* Từng nút tài khoản */
+.demo-account-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 90px !important;
+
+    padding: 14px 16px !important;
+    gap: 12px !important;
+
+    overflow: visible !important;
+    box-sizing: border-box !important;
+}
+
+/* Khung icon */
+.demo-account-btn .demo-account-icon {
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+}
+
+/* Phần tên tài khoản */
+.demo-account-btn .demo-account-info {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+}
+
+/* Tên vai trò */
+.demo-account-btn .demo-account-info strong,
+.demo-account-btn .demo-account-info .demo-account-name {
+    display: block !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    font-size: 14px !important;
+}
+
+/* Tên đăng nhập */
+.demo-account-btn .demo-account-info small {
+    display: block !important;
+    white-space: nowrap !important;
+    font-size: 13px !important;
+}
+
+/* Điện thoại */
+@media (max-width: 400px) {
+    .demo-account-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    .demo-account-btn {
+        padding: 10px !important;
+        gap: 8px !important;
+    }
 }

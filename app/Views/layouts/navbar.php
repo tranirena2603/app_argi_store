@@ -6,7 +6,8 @@ $storeName = $currentUser['store_name'] ?? 'AGRI STORE';
 ?>
 <header class="app-navbar d-flex align-items-center justify-content-between gap-3">
     <div class="d-flex align-items-center gap-3">
-        <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none" id="sidebarToggleBtn" aria-label="Mở menu">
+        <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none" id="sidebarToggleBtn"
+            aria-label="Mở menu">
             <i class="bi bi-list fs-5"></i>
         </button>
         <div>
@@ -19,17 +20,19 @@ $storeName = $currentUser['store_name'] ?? 'AGRI STORE';
 
     <div class="d-flex align-items-center gap-2 gap-md-3">
         <?php if (can('sales.pos')): ?>
-            <a href="<?= e(url('/sales')) ?>" class="btn btn-agri btn-sm d-none d-sm-inline-flex align-items-center gap-1 px-3">
+            <a href="<?= e(url('/sales')) ?>"
+                class="btn btn-agri btn-sm d-none d-sm-inline-flex align-items-center gap-1 px-3">
                 <i class="bi bi-cart-plus"></i>
                 <span>Bán hàng POS</span>
             </a>
         <?php endif; ?>
 
         <div class="dropdown">
-            <button class="btn btn-light border btn-sm dropdown-toggle d-flex align-items-center gap-2 py-1 px-2"
-                    type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <span class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center fw-bold"
-                      style="width: 28px; height: 28px; font-size: 0.78rem;">
+            <button class="btn border btn-sm dropdown-toggle d-flex align-items-center gap-2 py-1 px-2" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                <span
+                    class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center fw-bold"
+                    style="width: 28px; height: 28px; font-size: 0.78rem;">
                     <?= e(mb_strtoupper(mb_substr($fullName, 0, 1, 'UTF-8'), 'UTF-8')) ?>
                 </span>
                 <span class="text-start d-none d-md-inline">
@@ -49,7 +52,9 @@ $storeName = $currentUser['store_name'] ?? 'AGRI STORE';
                         <i class="bi bi-person-circle me-2 text-secondary"></i>Hồ sơ & Đổi mật khẩu
                     </a>
                 </li>
-                <li><hr class="dropdown-divider my-1"></li>
+                <li>
+                    <hr class="dropdown-divider my-1">
+                </li>
                 <li>
                     <form method="POST" action="<?= e(url('/logout')) ?>" class="m-0">
                         <?= csrf_field() ?>

@@ -44,17 +44,10 @@ $isDebug = (bool) env_val('APP_DEBUG', false);
 
                     <div>
                         <div class="fw-bold fs-4 lh-1">AGRI STORE</div>
-                        <small class="text-white-50">ERP · POS · Kho FEFO</small>
                     </div>
                 </div>
 
-                <h2 class="h4 fw-bold mb-3">Quản lý Cửa hàng Vật tư Nông nghiệp Toàn diện</h2>
-
-                <p class="text-white-50 small mb-4">
-                    Số hóa quy trình bán hàng đa đơn vị tính, kiểm soát lô sản xuất &amp; hạn sử dụng FEFO,
-                    theo dõi công nợ mùa vụ và sổ quỹ tiền mặt minh bạch.
-                </p>
-
+                <h2 class="h4 fw-bold mb-3">Quản lý Cửa hàng Vật tư Nông nghiệp</h2>
                 <ul class="list-unstyled small d-grid gap-2 mb-0">
                     <li class="d-flex align-items-center gap-2">
                         <i class="bi bi-check-circle-fill text-warning"></i>
@@ -69,6 +62,20 @@ $isDebug = (bool) env_val('APP_DEBUG', false);
                         <span>Phân quyền chặt chẽ theo 5 vai trò nghiệp vụ</span>
                     </li>
                 </ul>
+            </div>
+            <div class="feature-pills">
+                <div class="pill-item">
+                    <span class="pill-dot"></span>
+                    <span>Kho FEFO</span>
+                </div>
+                <div class="pill-item">
+                    <span class="pill-dot"></span>
+                    <span>Đa đơn vị tính</span>
+                </div>
+                <div class="pill-item">
+                    <span class="pill-dot"></span>
+                    <span>Công nợ mùa vụ</span>
+                </div>
             </div>
 
             <div class="pt-4 mt-4 border-top border-white border-opacity-25 small text-white-50">

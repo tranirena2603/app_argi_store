@@ -1,3 +1,6 @@
+<?php
+$oldUsername = (string) old('username', '');
+?>
 <div class="row g-4">
     <div class="col-lg-5">
         <div class="card">
@@ -7,12 +10,13 @@
             <div class="card-body">
                 <div class="d-flex align-items-center gap-3 mb-4">
                     <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center fw-bold fs-4"
-                         style="width: 58px; height: 58px;">
+                        style="width: 58px; height: 58px;">
                         <?= e(mb_strtoupper(mb_substr($user['full_name'] ?? 'U', 0, 1, 'UTF-8'), 'UTF-8')) ?>
                     </div>
                     <div>
                         <h2 class="h5 fw-bold mb-0"><?= e($user['full_name'] ?? '') ?></h2>
-                        <div class="text-muted small">@<?= e($user['username'] ?? '') ?> · Mã NV: <?= e($user['employee_code'] ?? '') ?></div>
+                        <div class="text-muted small">@<?= e($user['username'] ?? '') ?> · Mã NV:
+                            <?= e($user['employee_code'] ?? '') ?></div>
                         <span class="badge bg-success-subtle text-success mt-1">
                             <?= e(implode(', ', $user['role_names'] ?? [])) ?>
                         </span>
@@ -46,51 +50,39 @@
                     <?= csrf_field() ?>
 
                     <div class="mb-4 login-field">
-    <label for="username" class="form-label fw-semibold">
-        Tên đăng nhập hoặc Email
-    </label>
+                        <label for="username" class="form-label fw-semibold">
+                            Tên đăng nhập hoặc Email
+                        </label>
 
-    <div class="input-group modern-input">
-        <span class="input-group-text">
-            <i class="bi bi-person"></i>
-        </span>
+                        <div class="input-group modern-input">
+                            <span class="input-group-text">
+                                <i class="bi bi-person"></i>
+                            </span>
 
-        <input type="text"
-               class="form-control"
-               id="username"
-               name="username"
-               value="<?= e($oldUsername) ?>"
-               placeholder="VD:admin"
-               required
-               autofocus>
-    </div>
-</div>
+                            <input type="text" class="form-control" id="username" name="username"
+                                value="<?= e($oldUsername) ?>" placeholder="VD:admin" required autofocus>
+                        </div>
+                    </div>
 
-<div class="mb-4 login-field">
-    <label for="password" class="form-label fw-semibold">
-        Mật khẩu
-    </label>
+                    <div class="mb-4 login-field">
+                        <label for="password" class="form-label fw-semibold">
+                            Mật khẩu
+                        </label>
 
-    <div class="input-group modern-input">
-        <span class="input-group-text">
-            <i class="bi bi-lock"></i>
-        </span>
+                        <div class="input-group modern-input">
+                            <span class="input-group-text">
+                                <i class="bi bi-lock"></i>
+                            </span>
 
-        <input type="password"
-               class="form-control"
-               id="password"
-               name="password"
-               placeholder="Nhập mật khẩu"
-               required>
+                            <input type="password" class="form-control" id="password" name="password"
+                                placeholder="Nhập mật khẩu" required>
 
-        <button class="btn password-toggle"
-                type="button"
-                id="togglePasswordBtn"
-                title="Hiện/Ẩn mật khẩu">
-            <i class="bi bi-eye"></i>
-        </button>
-    </div>
-</div>
+                            <button class="btn password-toggle" type="button" id="togglePasswordBtn"
+                                title="Hiện/Ẩn mật khẩu">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
                 </form>
             </div>
         </div>

@@ -107,7 +107,6 @@ $isDebug = (bool) env_val('APP_DEBUG', false);
                         <span class="input-group-text">
                             <i class="bi bi-person"></i>
                         </span>
-
                         <input type="text" class="form-control" id="username" name="username"
                             value="<?= e($oldUsername) ?>" placeholder="admin" required autofocus>
                     </div>

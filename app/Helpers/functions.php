@@ -29,8 +29,9 @@ if (!function_exists('base_path')) {
         }
 
         $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
-        $dir = rtrim(dirname($scriptName), '/');
-        $basePath = $dir === '/' ? '' : $dir;
+        $dir = str_replace('\\', '/', dirname($scriptName));
+        $dir = rtrim($dir, '/');
+        $basePath = ($dir === '' || $dir === '.') ? '' : $dir;
         return $basePath;
     }
 }

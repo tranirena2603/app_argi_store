@@ -3,9 +3,16 @@
 declare(strict_types=1);
 
 use App\Controllers\AuthController;
+use App\Controllers\CategoryController;
+use App\Controllers\CustomerController;
 use App\Controllers\DashboardController;
+use App\Controllers\InventoryController;
 use App\Controllers\ModulePlaceholderController;
+use App\Controllers\ProductController;
 use App\Controllers\ProfileController;
+use App\Controllers\PurchaseController;
+use App\Controllers\SupplierController;
+use App\Controllers\UnitController;
 use App\Core\Router;
 
 /** @var Router $router */
@@ -24,15 +31,54 @@ $router->get('/api/dashboard/charts', [DashboardController::class, 'chartData'],
 $router->get('/profile', [ProfileController::class, 'index'], ['auth']);
 $router->post('/profile/password', [ProfileController::class, 'updatePassword'], ['auth']);
 
-// Cac phan he nghiep vu Giai doan 3 - 7 (da gan san Auth + RBAC Middleware)
+// Giai doan 3: Danh muc, Don vi tinh, San pham, Nha cung cap, Khach hang
+$router->get('/categories', [CategoryController::class, 'index'], ['auth', 'permission:categories.manage']);
+$router->post('/categories', [CategoryController::class, 'store'], ['auth', 'permission:categories.manage']);
+$router->post('/categories/{id}/update', [CategoryController::class, 'update'], ['auth', 'permission:categories.manage']);
+$router->post('/categories/{id}/toggle', [CategoryController::class, 'toggleStatus'], ['auth', 'permission:categories.manage']);
+
+$router->get('/units', [UnitController::class, 'index'], ['auth', 'permission:categories.manage']);
+$router->post('/units', [UnitController::class, 'store'], ['auth', 'permission:categories.manage']);
+$router->post('/units/{id}/update', [UnitController::class, 'update'], ['auth', 'permission:categories.manage']);
+$router->post('/units/{id}/toggle', [UnitController::class, 'toggleStatus'], ['auth', 'permission:categories.manage']);
+
+$router->get('/products', [ProductController::class, 'index'], ['auth', 'permission:products.view']);
+$router->get('/products/create', [ProductController::class, 'create'], ['auth', 'permission:products.manage']);
+$router->post('/products', [ProductController::class, 'store'], ['auth', 'permission:products.manage']);
+$router->get('/products/{id}', [ProductController::class, 'show'], ['auth', 'permission:products.view']);
+$router->get('/products/{id}/edit', [ProductController::class, 'edit'], ['auth', 'permission:products.manage']);
+$router->post('/products/{id}/update', [ProductController::class, 'update'], ['auth', 'permission:products.manage']);
+$router->post('/products/{id}/toggle', [ProductController::class, 'toggleStatus'], ['auth', 'permission:products.manage']);
+$router->post('/products/{productId}/images/{imageId}/delete', [ProductController::class, 'deleteImage'], ['auth', 'permission:products.manage']);
+
+$router->get('/suppliers', [SupplierController::class, 'index'], ['auth', 'permission:suppliers.view']);
+$router->post('/suppliers', [SupplierController::class, 'store'], ['auth', 'permission:suppliers.manage']);
+$router->get('/suppliers/{id}', [SupplierController::class, 'show'], ['auth', 'permission:suppliers.view']);
+$router->post('/suppliers/{id}/update', [SupplierController::class, 'update'], ['auth', 'permission:suppliers.manage']);
+$router->post('/suppliers/{id}/toggle', [SupplierController::class, 'toggleStatus'], ['auth', 'permission:suppliers.manage']);
+
+$router->get('/customers', [CustomerController::class, 'index'], ['auth', 'permission:customers.view']);
+$router->post('/customers', [CustomerController::class, 'store'], ['auth', 'permission:customers.manage']);
+$router->get('/customers/{id}', [CustomerController::class, 'show'], ['auth', 'permission:customers.view']);
+$router->post('/customers/{id}/update', [CustomerController::class, 'update'], ['auth', 'permission:customers.manage']);
+$router->post('/customers/{id}/toggle', [CustomerController::class, 'toggleStatus'], ['auth', 'permission:customers.manage']);
+
+// Giai doan 4: Nhap hang, Lo/HSD, Ton kho FEFO, The kho
+$router->get('/purchases', [PurchaseController::class, 'index'], ['auth', 'permission:purchases.view']);
+$router->get('/purchases/create', [PurchaseController::class, 'create'], ['auth', 'permission:purchases.manage']);
+$router->post('/purchases', [PurchaseController::class, 'store'], ['auth', 'permission:purchases.manage']);
+$router->get('/purchases/{id}', [PurchaseController::class, 'show'], ['auth', 'permission:purchases.view']);
+$router->get('/purchases/{id}/print', [PurchaseController::class, 'printView'], ['auth', 'permission:purchases.view']);
+$router->post('/purchases/{id}/confirm', [PurchaseController::class, 'confirm'], ['auth', 'permission:purchases.manage']);
+$router->post('/purchases/{id}/cancel', [PurchaseController::class, 'cancel'], ['auth', 'permission:purchases.manage']);
+
+$router->get('/inventory', [InventoryController::class, 'index'], ['auth', 'permission:inventory.view']);
+$router->get('/inventory/transactions', [InventoryController::class, 'transactions'], ['auth', 'permission:inventory.view']);
+$router->post('/inventory/adjust', [InventoryController::class, 'adjust'], ['auth', 'permission:inventory.stocktake']);
+$router->get('/api/inventory/fefo-preview', [InventoryController::class, 'fefoPreview'], ['auth', 'permission:inventory.view|sales.pos']);
+
+// Cac phan he nghiep vu Giai doan 5 - 7 (da gan san Auth + RBAC Middleware)
 $futureModules = [
-    ['/products', 'products.view', 'Sản phẩm Vật tư Nông nghiệp', 'Giai đoạn 3', 'Quản lý danh sách sản phẩm, hoạt chất, số ĐKLH, đa đơn vị tính và lịch sử giá.'],
-    ['/categories', 'categories.manage', 'Danh mục sản phẩm', 'Giai đoạn 3', 'Quản lý cây danh mục Phân bón, Thuốc BVTV, Hạt giống, Dụng cụ nông nghiệp.'],
-    ['/units', 'categories.manage', 'Đơn vị tính', 'Giai đoạn 3', 'Quản lý danh mục đơn vị tính chuẩn (Kg, Bao, Chai, Gói, Lít, Thùng...).'],
-    ['/suppliers', 'suppliers.view', 'Nhà cung cấp', 'Giai đoạn 3', 'Quản lý hồ sơ nhà cung cấp, nợ đầu kỳ, công nợ hiện tại và lịch sử nhập hàng.'],
-    ['/customers', 'customers.view', 'Khách hàng', 'Giai đoạn 3', 'Quản lý khách lẻ, nông dân, đại lý, HTX, vùng trồng, cây trồng và hạn mức nợ.'],
-    ['/purchases', 'purchases.view', 'Nhập hàng', 'Giai đoạn 4', 'Lập phiếu nhập hàng nhiều dòng, quy đổi ĐVT, tạo lô sản xuất và hạn sử dụng.'],
-    ['/inventory', 'inventory.view', 'Quản lý kho & Lô HSD (FEFO)', 'Giai đoạn 4', 'Theo dõi tồn kho theo kho/lô, sổ cái biến động kho và cảnh báo cận hạn sử dụng.'],
     ['/sales', 'sales.pos', 'Bán hàng (POS)', 'Giai đoạn 5', 'Màn hình bán hàng POS tìm nhanh/quét barcode, quy đổi đa ĐVT và tự động xuất kho FEFO.'],
     ['/returns', 'returns.manage', 'Trả hàng Khách & NCC', 'Giai đoạn 5', 'Xử lý trả hàng khách (phân loại tốt/hỏng/hết hạn) và trả hàng nhà cung cấp.'],
     ['/debts', 'debts.manage', 'Công nợ Khách hàng & NCC', 'Giai đoạn 6', 'Sổ cái công nợ và lập chứng từ thanh toán phân bổ nhiều hóa đơn/phiếu nhập.'],

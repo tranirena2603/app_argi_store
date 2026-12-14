@@ -2,17 +2,28 @@
 
 declare(strict_types=1);
 
+use App\Controllers\AuditLogController;
 use App\Controllers\AuthController;
+use App\Controllers\CashController;
 use App\Controllers\CategoryController;
 use App\Controllers\CustomerController;
 use App\Controllers\DashboardController;
+use App\Controllers\DebtController;
+use App\Controllers\ExpenseController;
 use App\Controllers\InventoryController;
-use App\Controllers\ModulePlaceholderController;
 use App\Controllers\ProductController;
 use App\Controllers\ProfileController;
 use App\Controllers\PurchaseController;
+use App\Controllers\ReportController;
+use App\Controllers\ReturnController;
+use App\Controllers\RoleController;
+use App\Controllers\SaleController;
+use App\Controllers\SettingController;
+use App\Controllers\StocktakeController;
 use App\Controllers\SupplierController;
+use App\Controllers\TransferController;
 use App\Controllers\UnitController;
+use App\Controllers\UserController;
 use App\Core\Router;
 
 /** @var Router $router */
@@ -77,28 +88,65 @@ $router->get('/inventory/transactions', [InventoryController::class, 'transactio
 $router->post('/inventory/adjust', [InventoryController::class, 'adjust'], ['auth', 'permission:inventory.stocktake']);
 $router->get('/api/inventory/fefo-preview', [InventoryController::class, 'fefoPreview'], ['auth', 'permission:inventory.view|sales.pos']);
 
-// Cac phan he nghiep vu Giai doan 5 - 7 (da gan san Auth + RBAC Middleware)
-$futureModules = [
-    ['/sales', 'sales.pos', 'Bán hàng (POS)', 'Giai đoạn 5', 'Màn hình bán hàng POS tìm nhanh/quét barcode, quy đổi đa ĐVT và tự động xuất kho FEFO.'],
-    ['/returns', 'returns.manage', 'Trả hàng Khách & NCC', 'Giai đoạn 5', 'Xử lý trả hàng khách (phân loại tốt/hỏng/hết hạn) và trả hàng nhà cung cấp.'],
-    ['/debts', 'debts.manage', 'Công nợ Khách hàng & NCC', 'Giai đoạn 6', 'Sổ cái công nợ và lập chứng từ thanh toán phân bổ nhiều hóa đơn/phiếu nhập.'],
-    ['/cash', 'cash.manage', 'Thu chi & Sổ quỹ', 'Giai đoạn 6', 'Quản lý tài khoản tiền mặt/ngân hàng, phiếu thu/chi và sổ quỹ tổng hợp.'],
-    ['/expenses', 'expenses.manage', 'Chi phí vận hành', 'Giai đoạn 6', 'Quản lý các khoản chi phí cửa hàng (mặt bằng, điện nước, vận chuyển, lương).'],
-    ['/transfers', 'inventory.transfer', 'Chuyển kho nội bộ', 'Giai đoạn 6', 'Luân chuyển đích danh sản phẩm và lô hàng giữa các kho trong 1 transaction.'],
-    ['/stocktakes', 'inventory.stocktake', 'Kiểm kê kho', 'Giai đoạn 6', 'Kiểm kê tồn thực tế theo lô và tự động sinh bút toán cân bằng kho.'],
-    ['/reports', 'reports.view', 'Báo cáo thống kê', 'Giai đoạn 7', 'Hệ thống 10 báo cáo doanh thu, lợi nhuận, tồn kho FEFO, công nợ và xuất Excel/PDF.'],
-    ['/users', 'users.manage', 'Quản lý nhân viên', 'Giai đoạn 7', 'Quản lý tài khoản nhân viên, gán cửa hàng, vai trò và trạng thái hoạt động.'],
-    ['/roles', 'roles.manage', 'Phân quyền vai trò (RBAC)', 'Giai đoạn 7', 'Cấu hình ma trận quyền hạn chi tiết cho từng vai trò trong cửa hàng.'],
-    ['/settings', 'settings.manage', 'Cài đặt hệ thống & Sao lưu', 'Giai đoạn 7', 'Cấu hình thông tin cửa hàng, ngưỡng cảnh báo HSD và sao lưu cơ sở dữ liệu (.sql).'],
-    ['/audit-logs', 'audit.view', 'Nhật ký hoạt động', 'Giai đoạn 7', 'Tra cứu lịch sử thao tác người dùng, thay đổi dữ liệu và địa chỉ IP.'],
-];
+// Giai doan 5: POS Ban hang, Hoa don & Tra hang Khach/NCC
+$router->get('/sales', [SaleController::class, 'pos'], ['auth', 'permission:sales.pos']);
+$router->get('/api/sales/products', [SaleController::class, 'apiProducts'], ['auth', 'permission:sales.pos']);
+$router->post('/sales', [SaleController::class, 'store'], ['auth', 'permission:sales.pos']);
+$router->get('/sales/history', [SaleController::class, 'history'], ['auth', 'permission:sales.view']);
+$router->get('/sales/{id}', [SaleController::class, 'show'], ['auth', 'permission:sales.view']);
+$router->get('/sales/{id}/print', [SaleController::class, 'printView'], ['auth', 'permission:sales.view|sales.pos']);
+$router->post('/sales/{id}/cancel', [SaleController::class, 'cancel'], ['auth', 'permission:sales.cancel']);
 
-foreach ($futureModules as [$path, $permission, $title, $phase, $desc]) {
-    $router->get(
-        $path,
-        static function () use ($title, $phase, $desc): void {
-            (new ModulePlaceholderController())->show($title, $phase, $desc);
-        },
-        ['auth', 'permission:' . $permission]
-    );
-}
+$router->get('/returns', [ReturnController::class, 'index'], ['auth', 'permission:returns.manage']);
+$router->get('/returns/sales/create', [ReturnController::class, 'createSalesReturn'], ['auth', 'permission:returns.manage']);
+$router->post('/returns/sales', [ReturnController::class, 'storeSalesReturn'], ['auth', 'permission:returns.manage']);
+$router->get('/returns/sales/{id}', [ReturnController::class, 'showSalesReturn'], ['auth', 'permission:returns.manage']);
+$router->get('/returns/purchases/create', [ReturnController::class, 'createPurchaseReturn'], ['auth', 'permission:returns.manage']);
+$router->post('/returns/purchases', [ReturnController::class, 'storePurchaseReturn'], ['auth', 'permission:returns.manage']);
+$router->get('/returns/purchases/{id}', [ReturnController::class, 'showPurchaseReturn'], ['auth', 'permission:returns.manage']);
+
+// Giai doan 6: Cong no, Thu chi So quy, Chi phi, Chuyen kho, Kiem ke kho
+$router->get('/debts', [DebtController::class, 'index'], ['auth', 'permission:debts.manage']);
+$router->get('/debts/allocate/{partnerType}/{partnerId}', [DebtController::class, 'allocateForm'], ['auth', 'permission:debts.manage']);
+$router->post('/debts/payments', [DebtController::class, 'storePayment'], ['auth', 'permission:debts.manage']);
+
+$router->get('/cash', [CashController::class, 'index'], ['auth', 'permission:cash.manage']);
+$router->post('/cash/vouchers', [CashController::class, 'storeVoucher'], ['auth', 'permission:cash.manage']);
+$router->post('/cash/accounts', [CashController::class, 'storeAccount'], ['auth', 'permission:cash.manage']);
+
+$router->get('/expenses', [ExpenseController::class, 'index'], ['auth', 'permission:expenses.manage']);
+$router->post('/expenses', [ExpenseController::class, 'store'], ['auth', 'permission:expenses.manage']);
+$router->post('/expenses/{id}/cancel', [ExpenseController::class, 'cancel'], ['auth', 'permission:expenses.manage']);
+$router->post('/expenses/categories', [ExpenseController::class, 'storeCategory'], ['auth', 'permission:expenses.manage']);
+
+$router->get('/transfers', [TransferController::class, 'index'], ['auth', 'permission:inventory.transfer']);
+$router->get('/transfers/create', [TransferController::class, 'create'], ['auth', 'permission:inventory.transfer']);
+$router->post('/transfers', [TransferController::class, 'store'], ['auth', 'permission:inventory.transfer']);
+$router->get('/transfers/{id}', [TransferController::class, 'show'], ['auth', 'permission:inventory.transfer']);
+$router->post('/transfers/{id}/confirm', [TransferController::class, 'confirm'], ['auth', 'permission:inventory.transfer']);
+
+$router->get('/stocktakes', [StocktakeController::class, 'index'], ['auth', 'permission:inventory.stocktake']);
+$router->get('/stocktakes/create', [StocktakeController::class, 'create'], ['auth', 'permission:inventory.stocktake']);
+$router->post('/stocktakes', [StocktakeController::class, 'store'], ['auth', 'permission:inventory.stocktake']);
+$router->get('/stocktakes/{id}', [StocktakeController::class, 'show'], ['auth', 'permission:inventory.stocktake']);
+$router->post('/stocktakes/{id}/confirm', [StocktakeController::class, 'confirm'], ['auth', 'permission:inventory.stocktake']);
+
+// Giai doan 7: Bao cao, Nhan vien, Phan quyen, Cai dat & Sao luu, Nhat ky
+$router->get('/reports', [ReportController::class, 'index'], ['auth', 'permission:reports.view']);
+$router->get('/reports/export', [ReportController::class, 'exportCsv'], ['auth', 'permission:reports.view']);
+$router->get('/reports/print', [ReportController::class, 'printReport'], ['auth', 'permission:reports.view']);
+
+$router->get('/users', [UserController::class, 'index'], ['auth', 'permission:users.manage']);
+$router->post('/users', [UserController::class, 'store'], ['auth', 'permission:users.manage']);
+$router->post('/users/{id}/update', [UserController::class, 'update'], ['auth', 'permission:users.manage']);
+$router->post('/users/{id}/toggle', [UserController::class, 'toggleStatus'], ['auth', 'permission:users.manage']);
+
+$router->get('/roles', [RoleController::class, 'index'], ['auth', 'permission:roles.manage']);
+$router->post('/roles/{id}/permissions', [RoleController::class, 'updatePermissions'], ['auth', 'permission:roles.manage']);
+
+$router->get('/settings', [SettingController::class, 'index'], ['auth', 'permission:settings.manage']);
+$router->post('/settings', [SettingController::class, 'update'], ['auth', 'permission:settings.manage']);
+$router->post('/settings/backup', [SettingController::class, 'backup'], ['auth', 'permission:settings.manage']);
+$router->get('/settings/backups/{filename}', [SettingController::class, 'downloadBackup'], ['auth', 'permission:settings.manage']);
+
+$router->get('/audit-logs', [AuditLogController::class, 'index'], ['auth', 'permission:audit.view']);

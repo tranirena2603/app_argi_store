@@ -144,7 +144,7 @@ Mật khẩu mặc định của tất cả tài khoản mẫu là: `password` *
 - [x] **Giai đoạn 2:** Core MVC, Router, Database PDO, Auth, Middleware phân quyền, Layout Bootstrap 5 & Dashboard.
 - [x] **Giai đoạn 3:** Danh mục, Đơn vị tính, Sản phẩm (đa ĐVT, hoạt chất, lịch sử giá), Nhà cung cấp, Khách hàng.
 - [x] **Giai đoạn 4:** Nhập hàng, Quản lý lô/HSD, Quản lý tồn kho (FEFO), Lịch sử biến động kho.
-- [ ] **Giai đoạn 5:** POS bán hàng, Hóa đơn, Thanh toán, Trả hàng khách/NCC.
-- [ ] **Giai đoạn 6:** Công nợ (phân bổ nhiều chứng từ), Thu chi sổ quỹ, Chi phí, Chuyển kho, Kiểm kê kho.
-- [ ] **Giai đoạn 7:** Báo cáo thống kê, Xuất Excel/PDF, Nhật ký hoạt động, Sao lưu dữ liệu.
-- [ ] **Giai đoạn 8:** Kiểm thử toàn hệ thống, nghiệp vụ, bảo mật & hoàn thiện triển khai.
+- [x] **Giai đoạn 5:** POS bán hàng, Hóa đơn, Thanh toán, Trả hàng khách/NCC.
+- [x] **Giai đoạn 6:** Công nợ (phân bổ nhiều chứng từ), Thu chi sổ quỹ, Chi phí, Chuyển kho, Kiểm kê kho.
+- [x] **Giai đoạn 7:** Báo cáo thống kê, Xuất Excel/PDF, Nhật ký hoạt động, Sao lưu dữ liệu.
+- [x] **Giai đoạn 8:** Kiểm thử toàn hệ thống, nghiệp vụ, bảo mật & hoàn thiện triển khai.

@@ -114,4 +114,83 @@ class User extends Model
             'password_hash' => Security::hashPassword($plainPassword),
         ]);
     }
+
+    public function getAllUsersWithRoles(?string $q = null): array
+    {
+        $where = ['1=1'];
+        $params = [];
+        if ($q !== null && trim($q) !== '') {
+            $kw = '%' . trim($q) . '%';
+            $where[] = '(u.employee_code LIKE :q1 OR u.full_name LIKE :q2 OR u.username LIKE :q3 OR u.phone LIKE :q4)';
+            $params['q1'] = $kw;
+            $params['q2'] = $kw;
+            $params['q3'] = $kw;
+            $params['q4'] = $kw;
+        }
+
+        $users = $this->db->fetchAll(
+            'SELECT u.id, u.store_id, u.employee_code, u.full_name, u.username, u.email, u.phone, u.status, u.last_login_at,
+                    s.name AS store_name
+             FROM users u
+             INNER JOIN stores s ON s.id = u.store_id
+             WHERE ' . implode(' AND ', $where) . '
+             ORDER BY u.id ASC',
+            $params
+        );
+
+        foreach ($users as &$u) {
+            $roles = $this->db->fetchAll(
+                'SELECT r.id, r.code, r.name FROM roles r INNER JOIN user_roles ur ON ur.role_id = r.id WHERE ur.user_id = :uid',
+                ['uid' => (int) $u['id']]
+            );
+            $u['role_ids'] = array_map('intval', array_column($roles, 'id'));
+            $u['role_names'] = array_column($roles, 'name');
+        }
+
+        return $users;
+    }
+
+    public function existsUsernameOrEmail(string $username, ?string $email, ?int $ignoreId = null): ?string
+    {
+        $sql = 'SELECT COUNT(*) FROM users WHERE username = :u';
+        $params = ['u' => $username];
+        if ($ignoreId !== null) {
+            $sql .= ' AND id <> :id';
+            $params['id'] = $ignoreId;
+        }
+        if ((int) $this->db->fetchColumn($sql, $params) > 0) {
+            return 'Tên đăng nhập đã tồn tại.';
+        }
+
+        if ($email !== null && $email !== '') {
+            $sqlE = 'SELECT COUNT(*) FROM users WHERE email = :e';
+            $paramsE = ['e' => $email];
+            if ($ignoreId !== null) {
+                $sqlE .= ' AND id <> :id';
+                $paramsE['id'] = $ignoreId;
+            }
+            if ((int) $this->db->fetchColumn($sqlE, $paramsE) > 0) {
+                return 'Email đã được sử dụng.';
+            }
+        }
+        return null;
+    }
+
+    public function createUserWithRoles(array $data, int $roleId): int
+    {
+        return (int) $this->db->transaction(function () use ($data, $roleId): int {
+            $userId = $this->insert($data);
+            $this->db->execute('INSERT INTO user_roles (user_id, role_id) VALUES (:uid, :rid)', ['uid' => $userId, 'rid' => $roleId]);
+            return $userId;
+        });
+    }
+
+    public function updateUserAndRole(int $userId, array $data, int $roleId): void
+    {
+        $this->db->transaction(function () use ($userId, $data, $roleId): void {
+            $this->updateById($userId, $data);
+            $this->db->execute('DELETE FROM user_roles WHERE user_id = :uid', ['uid' => $userId]);
+            $this->db->execute('INSERT INTO user_roles (user_id, role_id) VALUES (:uid, :rid)', ['uid' => $userId, 'rid' => $roleId]);
+        });
+    }
 }

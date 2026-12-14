@@ -84,6 +84,12 @@ if (!function_exists('is_active_route')) {
         if ($prefix === '/dashboard') {
             return $current === '/' || $current === '/dashboard';
         }
+        if ($prefix === '/sales') {
+            return $current === '/sales';
+        }
+        if ($prefix === '/sales/history') {
+            return strpos($current, '/sales/') === 0;
+        }
         return $current === $prefix || strpos($current, $prefix . '/') === 0;
     }
 }

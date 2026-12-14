@@ -20,6 +20,7 @@ $menuSections = [
         'title' => 'Giao dịch & Kho FEFO',
         'items' => [
             ['label' => 'Bán hàng (POS)', 'icon' => 'bi-cart-check', 'path' => '/sales', 'perm' => 'sales.pos'],
+            ['label' => 'Hóa đơn bán hàng', 'icon' => 'bi-receipt-cutoff', 'path' => '/sales/history', 'perm' => 'sales.view'],
             ['label' => 'Nhập hàng', 'icon' => 'bi-box-arrow-in-down', 'path' => '/purchases', 'perm' => 'purchases.view'],
             ['label' => 'Quản lý kho', 'icon' => 'bi-boxes', 'path' => '/inventory', 'perm' => 'inventory.view'],
             ['label' => 'Chuyển kho', 'icon' => 'bi-arrow-left-right', 'path' => '/transfers', 'perm' => 'inventory.transfer'],

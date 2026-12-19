@@ -6,9 +6,16 @@ $appName = (string) env_val('APP_NAME', 'AGRI STORE');
 $storeName = $store['name'] ?? 'Cửa hàng Vật tư Nông nghiệp AGRI STORE';
 $storeAddress = $store['address'] ?? '';
 $flashes = Session::pullAllFlashes();
+$loginAttemptsRemaining = isset($flashes['login_attempts_remaining'])
+    ? (int) $flashes['login_attempts_remaining']
+    : null;
+unset($flashes['login_attempts_remaining']);
 $oldUsername = (string) old('username', '');
 Session::clearOldInput();
 $isDebug = (bool) env_val('APP_DEBUG', false);
+$appCssPath = PUBLIC_PATH . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR
+    . 'css' . DIRECTORY_SEPARATOR . 'app.css';
+$appCssVersion = filemtime($appCssPath);
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -24,108 +31,144 @@ $isDebug = (bool) env_val('APP_DEBUG', false);
         rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="<?= e(asset('assets/css/app.css')) ?>" rel="stylesheet">
+    <link href="<?= e(asset('assets/css/app.css') . '?v=' . $appCssVersion) ?>" rel="stylesheet">
 </head>
 
 <body class="auth-page">
-    <div class="auth-card bg-white row g-0">
-        <div class="col-lg-5 auth-hero p-4 p-md-5 d-flex flex-column justify-content-between">
-            <div>
-                <div class="d-flex align-items-center gap-3 mb-4">
-                    <div class="rounded-3 bg-white bg-opacity-25 d-flex align-items-center justify-content-center"
-                        style="width: 48px; height: 48px;">
-                        <i class="bi bi-flower1 fs-3 text-white"></i>
-                    </div>
-                    <div>
-                        <div class="fw-bold fs-4 lh-1">AGRI STORE</div>
-                        <small class="text-white-50">ERP · POS · Kho FEFO</small>
-                    </div>
+    <main class="auth-card row g-0">
+        <aside class="col-lg-5 auth-hero">
+            <div class="auth-brand">
+                <div class="auth-brand-mark" aria-hidden="true">
+                    <i class="bi bi-flower1"></i>
                 </div>
+                <div>
+                    <div class="auth-brand-name">AGRI STORE</div>
+                    <small>ERP · POS · Kho FEFO</small>
+                </div>
+            </div>
 
-                <h2 class="h4 fw-bold mb-3">Quản lý Cửa hàng Vật tư Nông nghiệp Toàn diện</h2>
-                <p class="text-white-50 small mb-4">
+            <div class="auth-hero-copy">
+                <h2>Quản lý Cửa hàng Vật tư Nông nghiệp <span>Toàn diện</span></h2>
+                <p>
                     Số hóa quy trình bán hàng đa đơn vị tính, kiểm soát lô sản xuất &amp; hạn sử dụng FEFO,
                     theo dõi công nợ mùa vụ và sổ quỹ tiền mặt minh bạch.
                 </p>
 
-                <ul class="list-unstyled small d-grid gap-2 mb-0">
-                    <li class="d-flex align-items-center gap-2">
-                        <i class="bi bi-check-circle-fill text-warning"></i>
-                        <span>Xuất kho FEFO ưu tiên hàng cận hạn sử dụng</span>
-                    </li>
-                    <li class="d-flex align-items-center gap-2">
-                        <i class="bi bi-check-circle-fill text-warning"></i>
-                        <span>Quy đổi đa đơn vị tính (Bao / Kg, Thùng / Chai)</span>
-                    </li>
-                    <li class="d-flex align-items-center gap-2">
-                        <i class="bi bi-check-circle-fill text-warning"></i>
-                        <span>Phân quyền chặt chẽ theo 5 vai trò nghiệp vụ</span>
-                    </li>
+                <ul class="auth-features">
+                    <li><i class="bi bi-shield-check" aria-hidden="true"></i><span>Xuất kho FEFO ưu tiên hàng cận hạn sử dụng</span></li>
+                    <li><i class="bi bi-sliders" aria-hidden="true"></i><span>Quy đổi đa đơn vị tính (Bao / Kg, Thùng / Chai)</span></li>
+                    <li><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><span>Phân quyền chặt chẽ theo 5 vai trò nghiệp vụ</span></li>
                 </ul>
             </div>
-            <div class="pt-4 mt-4 border-top border-white border-opacity-25 small text-white-50">
-                <div class="fw-semibold text-white"><?= e($storeName) ?></div>
-                <?php if ($storeAddress !== ''): ?>
-                <div><i class="bi bi-geo-alt me-1"></i><?= e($storeAddress) ?></div>
-                <?php endif; ?>
+
+            <div class="auth-store">
+                <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                <div>
+                    <div class="auth-store-name"><?= e($storeName) ?></div>
+                    <?php if ($storeAddress !== ''): ?>
+                    <div class="auth-store-address"><?= e($storeAddress) ?></div>
+                    <?php endif; ?>
+                </div>
             </div>
-        </div>
-        <div class="col-lg-7 p-4 p-md-5 d-flex flex-column justify-content-center">
-            <div class="mb-4">
-                <h1 class="h4 fw-bold text-dark mb-1">Đăng nhập hệ thống</h1>
-                <p class="text-muted small mb-0">Nhập tài khoản nhân viên để bắt đầu ca làm việc</p>
+        </aside>
+
+        <section class="col-lg-7 auth-content" aria-labelledby="login-title">
+            <?php if ($flashes !== []): ?>
+            <?php
+            $alertIcons = [
+                'success' => 'bi-check-circle-fill',
+                'danger' => 'bi-exclamation-triangle-fill',
+                'warning' => 'bi-exclamation-circle-fill',
+                'info' => 'bi-info-circle-fill',
+            ];
+            ?>
+            <div class="auth-toast-stack" aria-live="polite">
+                <?php foreach ($flashes as $type => $message): ?>
+                <?php $bsType = in_array($type, ['success', 'danger', 'warning', 'info'], true) ? $type : 'info'; ?>
+                <div class="alert alert-<?= e($bsType) ?> alert-dismissible fade show auth-alert" role="alert">
+                    <i class="bi <?= e($alertIcons[$bsType]) ?> auth-alert-icon" aria-hidden="true"></i>
+                    <span class="auth-alert-body">
+                        <span class="auth-alert-message"><?= e($message) ?></span>
+                        <?php if ($type === 'danger' && $loginAttemptsRemaining !== null): ?>
+                        <span class="auth-attempts-remaining">
+                            Số lần đăng nhập còn lại là
+                            <strong class="auth-attempt-count"
+                                aria-label="<?= e($loginAttemptsRemaining) ?> lần">
+                                <?= e($loginAttemptsRemaining) ?>
+                            </strong>
+                            lần.
+                        </span>
+                        <?php if ($loginAttemptsRemaining === 0): ?>
+                        <span class="auth-lockout-message">
+                            Tài khoản đã bị khóa. Vui lòng liên hệ Quản trị viên để mở khóa.
+                        </span>
+                        <?php endif; ?>
+                        <?php endif; ?>
+                    </span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+                </div>
+                <?php endforeach; ?>
             </div>
-            <?php foreach ($flashes as $type => $message): ?>
-            <?php $bsType = in_array($type, ['success', 'danger', 'warning', 'info'], true) ? $type : 'info'; ?>
-            <div class="alert alert-<?= e($bsType) ?> alert-dismissible fade show py-2 small" role="alert">
-                <?= e($message) ?>
-                <button type="button" class="btn-close btn-sm" data-bs-dismiss="alert" aria-label="Đóng"></button>
-            </div>
-            <?php endforeach; ?>
+            <?php endif; ?>
+
+            <header class="auth-heading">
+                <h1 id="login-title">Đăng nhập hệ thống</h1>
+                <p>Nhập tài khoản nhân viên để bắt đầu ca làm việc</p>
+            </header>
+
             <form method="POST" action="<?= e(url('/login')) ?>" autocomplete="off">
                 <?= csrf_field() ?>
-                <div class="mb-4 login-field">
-                    <label for="username" class="form-label fw-semibold">
+                <div class="login-field">
+                    <label for="username" class="form-label">
+                        <i class="bi bi-person-fill" aria-hidden="true"></i>
                         Tên đăng nhập hoặc Email
                     </label>
                     <div class="input-group modern-input">
-                        <span class="input-group-text">
+                        <span class="input-group-text" aria-hidden="true">
                             <i class="bi bi-person"></i>
                         </span>
-
                         <input type="text" class="form-control" id="username" name="username"
-                            value="<?= e($oldUsername) ?>" placeholder="VD:admin" required autofocus>
+                            value="<?= e($oldUsername) ?>" placeholder="VD: admin" autocomplete="username" required autofocus>
                     </div>
                 </div>
-                <div class="mb-4 login-field">
-                    <label for="password" class="form-label fw-semibold">
+                <div class="login-field">
+                    <label for="password" class="form-label">
+                        <i class="bi bi-lock-fill" aria-hidden="true"></i>
                         Mật khẩu
                     </label>
                     <div class="input-group modern-input">
-                        <span class="input-group-text">
+                        <span class="input-group-text" aria-hidden="true">
                             <i class="bi bi-lock"></i>
                         </span>
                         <input type="password" class="form-control" id="password" name="password"
-                            placeholder="Nhập mật khẩu" required>
-
+                            placeholder="Nhập mật khẩu" autocomplete="current-password" required>
                         <button class="btn password-toggle" type="button" id="togglePasswordBtn"
-                            title="Hiện/Ẩn mật khẩu">
-                            <i class="bi bi-eye"></i>
+                            title="Hiện/Ẩn mật khẩu" aria-label="Hiện mật khẩu">
+                            <i class="bi bi-eye" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
-                <button type="submit" class="btn btn-agri w-100 py-2 fw-semibold">
-                    <i class="bi bi-box-arrow-in-right me-1"></i> Đăng nhập
+                <button type="submit" class="btn btn-agri auth-submit">
+                    <span><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Đăng nhập</span>
+                    <i class="bi bi-chevron-right auth-submit-arrow" aria-hidden="true"></i>
                 </button>
             </form>
+
             <?php if ($isDebug): ?>
-            <div class="mt-4 pt-3 border-top">
-                <div class="small text-muted fw-semibold mb-2">
-                    <i class="bi bi-info-circle me-1 text-success"></i>Tài khoản kiểm thử nhanh (Mật khẩu:
-                    <code>password</code>):
-                </div>
-                <div class="d-flex flex-wrap gap-1">
-                    <?php
+            <section class="demo-access" aria-label="Tài khoản kiểm thử nhanh">
+                <button type="button" class="demo-access-toggle" id="demoAccessToggle"
+                    aria-expanded="true" aria-controls="demoAccessPanel">
+                    <span class="demo-access-toggle-label">Ẩn tài khoản kiểm thử</span>
+                    <i class="bi bi-chevron-down demo-access-toggle-icon" aria-hidden="true"></i>
+                </button>
+                <div class="demo-access-panel" id="demoAccessPanel">
+                    <div class="demo-access-heading">
+                        <span></span>
+                        <p>Tài khoản kiểm thử nhanh (Mật khẩu: <code>password</code>):</p>
+                        <span></span>
+                    </div>
+                    <div class="demo-access-list">
+                        <?php
                         $demoUsers = [
                             ['admin', 'Admin'],
                             ['quanly', 'Quản lý'],
@@ -135,16 +178,17 @@ $isDebug = (bool) env_val('APP_DEBUG', false);
                         ];
                         foreach ($demoUsers as [$u, $label]):
                         ?>
-                    <button type="button" class="btn btn-outline-success btn-sm quick-login-btn"
-                        data-username="<?= e($u) ?>">
-                        <?= e($label) ?> (<?= e($u) ?>)
-                    </button>
-                    <?php endforeach; ?>
+                        <button type="button" class="quick-login-btn" data-username="<?= e($u) ?>">
+                            <i class="bi bi-person-fill" aria-hidden="true"></i>
+                            <?= e($label) ?> (<?= e($u) ?>)
+                        </button>
+                        <?php endforeach; ?>
+                    </div>
                 </div>
-            </div>
+            </section>
             <?php endif; ?>
-        </div>
-    </div>
+        </section>
+    </main>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
     (function() {
@@ -156,6 +200,19 @@ $isDebug = (bool) env_val('APP_DEBUG', false);
                 pwdInput.type = isPwd ? 'text' : 'password';
                 toggleBtn.innerHTML = isPwd ? '<i class="bi bi-eye-slash"></i>' :
                     '<i class="bi bi-eye"></i>';
+                toggleBtn.setAttribute('aria-label', isPwd ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+            });
+        }
+
+        const demoAccessToggle = document.getElementById('demoAccessToggle');
+        const demoAccessPanel = document.getElementById('demoAccessPanel');
+        if (demoAccessToggle && demoAccessPanel) {
+            demoAccessToggle.addEventListener('click', function() {
+                const isExpanded = demoAccessToggle.getAttribute('aria-expanded') === 'true';
+                demoAccessToggle.setAttribute('aria-expanded', String(!isExpanded));
+                demoAccessPanel.hidden = isExpanded;
+                demoAccessToggle.querySelector('.demo-access-toggle-label').textContent =
+                    isExpanded ? 'Hiện tài khoản kiểm thử' : 'Ẩn tài khoản kiểm thử';
             });
         }
 

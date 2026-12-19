@@ -100,12 +100,59 @@ class User extends Model
         return Security::verifyPassword($plainPassword, $hash);
     }
 
-    public function updateLastLogin(int $userId): void
+    public function updateLastLogin(int $userId): ?string
     {
         $this->db->execute(
-            'UPDATE users SET last_login_at = NOW() WHERE id = :id',
+            'UPDATE users
+             SET last_login_at = NOW(), failed_login_attempts = 0
+             WHERE id = :id AND status = \'active\'',
             ['id' => $userId]
         );
+
+        $status = $this->db->fetchColumn(
+            'SELECT status FROM users WHERE id = :id LIMIT 1',
+            ['id' => $userId]
+        );
+
+        return is_string($status) ? $status : null;
+    }
+
+    /**
+     * @return array{attempts:int, locked:bool}|null
+     */
+    public function recordFailedLogin(int $userId, int $maxAttempts): ?array
+    {
+        $updatedRows = $this->db->execute(
+            'UPDATE users
+             SET status = CASE
+                    WHEN failed_login_attempts + 1 >= :max_attempts THEN \'locked\'
+                    ELSE status
+                 END,
+                 failed_login_attempts = failed_login_attempts + 1
+             WHERE id = :id AND status = \'active\'',
+            [
+                'max_attempts' => $maxAttempts,
+                'id' => $userId,
+            ]
+        );
+
+        if ($updatedRows === 0) {
+            return null;
+        }
+
+        $userState = $this->db->fetchOne(
+            'SELECT status, failed_login_attempts FROM users WHERE id = :id LIMIT 1',
+            ['id' => $userId]
+        );
+
+        if ($userState === null) {
+            return null;
+        }
+
+        return [
+            'attempts' => (int) $userState['failed_login_attempts'],
+            'locked' => $userState['status'] === 'locked',
+        ];
     }
 
     public function updatePassword(int $userId, string $plainPassword): int

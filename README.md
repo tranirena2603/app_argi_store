@@ -36,6 +36,7 @@ app_agri_store/
 │   └── index.php            # Front Controller
 ├── database/
 │   ├── agri_store.sql       # Schema hoàn chỉnh 42 bảng + dữ liệu mẫu
+│   ├── migrations/          # Migration cập nhật database đã cài đặt
 │   └── seeders/
 │       └── sample_data.sql  # Script nạp lại dữ liệu mẫu kiểm thử
 ├── storage/
@@ -75,6 +76,8 @@ mysql -u root -p < database/agri_store.sql
 2. Tạo database mới tên `agri_store` (Collation `utf8mb4_unicode_ci`) hoặc import trực tiếp file `database/agri_store.sql` (file đã có sẵn câu lệnh `CREATE DATABASE IF NOT EXISTS agri_store`).
 3. Kiểm tra đủ **42 bảng** và dữ liệu mẫu đã được nạp.
 4. *(Tùy chọn)* Khi cần reset lại dữ liệu mẫu kiểm thử, chạy file `database/seeders/sample_data.sql`.
+
+Nếu đang sử dụng database được tạo trước khi có giới hạn đăng nhập sai, chạy migration một lần: `mysql -u root -p agri_store < database/migrations/20261219_add_failed_login_attempts.sql`. Database mới đã có sẵn cột này trong schema.
 
 ### Bước 2: Cấu hình biến môi trường `.env`
 Sao chép `.env.example` thành `.env` (đã tạo sẵn bản local mặc định) và chỉnh sửa thông số kết nối database phù hợp máy của bạn:

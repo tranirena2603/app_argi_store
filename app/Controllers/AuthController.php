@@ -17,6 +17,8 @@ use App\Models\User;
  */
 class AuthController extends Controller
 {
+    private const MAX_FAILED_LOGIN_ATTEMPTS = 10;
+
     public function showLogin(): void
     {
         $settingModel = new Setting();
@@ -38,7 +40,7 @@ class AuthController extends Controller
         $validator = new Validator();
         $valid = $validator->validate(
             ['username' => $username, 'password' => $password],
-            ['username' => 'required|min:2|max:120', 'password' => 'required|min:4'],
+            ['username' => 'required|min:2|max:120', 'password' => 'required'],
             ['username' => 'Tên đăng nhập / Email', 'password' => 'Mật khẩu']
         );
 
@@ -52,7 +54,36 @@ class AuthController extends Controller
 
         if ($user === null || !Security::verifyPassword($password, (string) $user['password_hash'])) {
             AuditLogger::log('login_failed', 'users', $user !== null ? (int) $user['id'] : null, null, ['username' => $username], null, $username);
-            Session::setFlash('danger', 'Tên đăng nhập hoặc mật khẩu không chính xác.');
+            $failedLogin = $user !== null
+                ? $userModel->recordFailedLogin((int) $user['id'], self::MAX_FAILED_LOGIN_ATTEMPTS)
+                : null;
+            $isLocked = $failedLogin !== null && $failedLogin['locked'];
+
+            if ($isLocked && $user !== null) {
+                AuditLogger::log(
+                    'lock_account',
+                    'users',
+                    (int) $user['id'],
+                    ['status' => 'active'],
+                    [
+                        'status' => 'locked',
+                        'failed_login_attempts' => $failedLogin['attempts'],
+                        'reason' => self::MAX_FAILED_LOGIN_ATTEMPTS . ' failed login attempts',
+                    ],
+                    null,
+                    $username
+                );
+            }
+
+            if ($failedLogin !== null) {
+                $remainingAttempts = max(
+                    0,
+                    self::MAX_FAILED_LOGIN_ATTEMPTS - $failedLogin['attempts']
+                );
+                Session::setFlash('login_attempts_remaining', (string) $remainingAttempts);
+            }
+
+            Session::setFlash('danger', 'Tên đăng nhập hoặc tài khoản không chính xác.');
             $this->redirect('/login');
         }
 
@@ -67,6 +98,16 @@ class AuthController extends Controller
         }
 
         $authUser = $userModel->attachRolesAndPermissions($user);
+        $loginStatus = $userModel->updateLastLogin((int) $authUser['id']);
+        if ($loginStatus !== 'active') {
+            Session::setFlash(
+                'danger',
+                $loginStatus === 'locked'
+                    ? 'Tài khoản của bạn đang bị khóa. Vui lòng liên hệ Quản trị viên.'
+                    : 'Tài khoản của bạn hiện đang ngừng hoạt động.'
+            );
+            $this->redirect('/login');
+        }
 
         Session::clearOldInput();
         Session::regenerate();
@@ -75,7 +116,6 @@ class AuthController extends Controller
         Session::set('auth_user_id', (int) $authUser['id']);
         Session::set('auth_user', $authUser);
 
-        $userModel->updateLastLogin((int) $authUser['id']);
         AuditLogger::log('login', 'users', (int) $authUser['id'], null, ['username' => $authUser['username']]);
 
         Session::setFlash('success', 'Xin chào ' . $authUser['full_name'] . '! Chào mừng bạn đến với AGRI STORE.');

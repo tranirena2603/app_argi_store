@@ -140,7 +140,11 @@ class UserController extends Controller
         }
 
         $newStatus = $existing['status'] === 'active' ? 'locked' : 'active';
-        $userModel->updateById($userId, ['status' => $newStatus]);
+        $statusData = ['status' => $newStatus];
+        if ($newStatus === 'active') {
+            $statusData['failed_login_attempts'] = 0;
+        }
+        $userModel->updateById($userId, $statusData);
         AuditLogger::log('toggle_status', 'users', $userId, ['status' => $existing['status']], ['status' => $newStatus]);
 
         Session::setFlash('success', $newStatus === 'active' ? 'Đã mở khóa tài khoản nhân viên.' : 'Đã khóa tài khoản nhân viên.');

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 980" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="380" y1="0" x2="380" y2="740" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#08A879"/>
+      <stop offset=".48" stop-color="#087B65"/>
+      <stop offset="1" stop-color="#07594D"/>
+    </linearGradient>
+    <linearGradient id="field" x1="380" y1="610" x2="380" y2="980" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#61BB42"/>
+      <stop offset=".45" stop-color="#218C37"/>
+      <stop offset="1" stop-color="#075A3D"/>
+    </linearGradient>
+    <linearGradient id="sunset" x1="380" y1="580" x2="380" y2="750" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD870" stop-opacity="0"/>
+      <stop offset=".58" stop-color="#FFE28B" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#6AC96E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="row" x1="380" y1="670" x2="380" y2="980" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D2E95F" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#64BD43" stop-opacity=".12"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 220 -410 0 380 670)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE995" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#FFE995" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h760v980H0z"/>
+  <path fill="#9AE875" fill-opacity=".12" d="M0 0h760v180C610 96 521 62 380 105 232 150 122 143 0 79V0Z"/>
+  <circle cx="380" cy="670" r="250" fill="url(#glow)"/>
+  <path fill="#075E51" d="M0 632c75-55 147-67 218-36 59 26 104 20 161-8 60-30 129-42 206-11 60 24 115 18 175-13v132H0V632Z"/>
+  <path fill="#0B7550" d="M0 665c90-46 171-47 242-10 53 27 93 23 141-5 75-44 151-48 228-14 55 25 101 19 149-4v114H0V665Z"/>
+  <path fill="url(#field)" d="M0 700c142-34 255-44 380-44s238 10 380 44v280H0V700Z"/>
+  <path fill="url(#sunset)" d="M0 650h760v160H0z"/>
+  <path fill="url(#row)" d="M380 670 0 980h54l326-265 326 265h54L380 670Z"/>
+  <path stroke="#B6DB53" stroke-opacity=".72" stroke-width="5" d="m380 671-270 309m270-309-186 309m186-309-103 309m103-309-28 309m28-309 28 309m-28-309 103 309m-103-309 186 309m-186-309 270 309"/>
+  <path stroke="#165C36" stroke-opacity=".56" stroke-width="11" d="m380 690-370 290m370-290L88 980m292-290-202 290m202-290-101 290m101-290 0 290m0-290 101 290m-101-290 202 290m-202-290 292 290m-292-290 370 290"/>
+  <g fill="#4AB64D" fill-opacity=".9">
+    <path d="M35 665c13-34 31-43 48-38-4 23-19 39-48 38Zm59-7c12-29 28-37 43-33-4 21-17 34-43 33Zm562 6c13-34 31-43 48-38-4 23-19 39-48 38Zm-58-8c12-29 28-37 43-33-4 21-17 34-43 33Z"/>
+  </g>
+  <g fill="#B5E975" fill-opacity=".7">
+    <circle cx="76" cy="616" r="4"/><circle cx="105" cy="604" r="3"/><circle cx="664" cy="607" r="4"/><circle cx="692" cy="620" r="3"/>
+  </g>
+</svg>

@@ -109,6 +109,7 @@ CREATE TABLE `users` (
   `password_hash` VARCHAR(255) NOT NULL,
   `avatar` VARCHAR(255) NULL,
   `status` ENUM('active','inactive','locked') NOT NULL DEFAULT 'active',
+  `failed_login_attempts` TINYINT UNSIGNED NOT NULL DEFAULT 0,
   `last_login_at` DATETIME NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

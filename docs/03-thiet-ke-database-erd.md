@@ -164,6 +164,7 @@ erDiagram
 | `password_hash` | `VARCHAR(255)` | NOT NULL | Mật khẩu băm (`password_hash`) |
 | `avatar` | `VARCHAR(255)` | NULL | Ảnh đại diện |
 | `status` | `ENUM('active','inactive','locked')` | NOT NULL, DEFAULT `'active'`, INDEX | Trạng thái tài khoản |
+| `failed_login_attempts` | `TINYINT UNSIGNED` | NOT NULL, DEFAULT 0 | Số lần nhập sai mật khẩu liên tiếp; khóa tài khoản khi đạt 10 |
 | `last_login_at` | `DATETIME` | NULL | Lần đăng nhập gần nhất |
 | `created_at` | `TIMESTAMP` | DEFAULT CURRENT_TIMESTAMP | Ngày tạo |
 | `updated_at` | `TIMESTAMP` | DEFAULT CURRENT_TIMESTAMP ON UPDATE | Ngày cập nhật |
@@ -843,7 +844,7 @@ erDiagram
 | `id` | `BIGINT UNSIGNED` | PK, AUTO_INCREMENT | ID nhật ký |
 | `user_id` | `BIGINT UNSIGNED` | NULL, FK -> `users(id)` ON DELETE SET NULL | Người thao tác |
 | `username` | `VARCHAR(60)` | NULL | Lưu snapshot tên đăng nhập |
-| `action` | `VARCHAR(40)` | NOT NULL, INDEX | Hành động (`login`, `create`, `update`, `delete`, `confirm`, `cancel`, `adjust`, `export`, `backup`) |
+| `action` | `VARCHAR(40)` | NOT NULL, INDEX | Hành động (`login`, `login_failed`, `lock_account`, `create`, `update`, `delete`, `confirm`, `cancel`, `adjust`, `export`, `backup`) |
 | `table_name` | `VARCHAR(80)` | NOT NULL, INDEX | Bảng dữ liệu tác động |
 | `record_id` | `BIGINT UNSIGNED` | NULL, INDEX | ID bản ghi |
 | `old_values` | `JSON` | NULL | Dữ liệu trước khi sửa |

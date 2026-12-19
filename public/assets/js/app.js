@@ -38,18 +38,62 @@
     document.addEventListener('DOMContentLoaded', function () {
         const toggleBtn = document.getElementById('sidebarToggleBtn');
         const backdrop = document.getElementById('sidebarBackdrop');
+        const sidebar = document.getElementById('appSidebar');
+        const body = document.body;
+        let previousBodyOverflow = null;
+
+        function setSidebarOpen(isOpen) {
+            if (isOpen) {
+                if (!body.classList.contains('sidebar-open')) {
+                    previousBodyOverflow = body.style.overflow;
+                    body.style.overflow = 'hidden';
+                    body.classList.add('sidebar-open');
+                }
+            } else if (body.classList.contains('sidebar-open')) {
+                body.classList.remove('sidebar-open');
+                if (previousBodyOverflow !== null) {
+                    body.style.overflow = previousBodyOverflow;
+                    previousBodyOverflow = null;
+                }
+            }
+
+            if (toggleBtn) {
+                toggleBtn.setAttribute('aria-expanded', String(isOpen));
+                toggleBtn.setAttribute('aria-label', isOpen ? 'Đóng menu' : 'Mở menu');
+            }
+        }
 
         if (toggleBtn) {
             toggleBtn.addEventListener('click', function () {
-                document.body.classList.toggle('sidebar-open');
+                setSidebarOpen(!body.classList.contains('sidebar-open'));
             });
         }
 
         if (backdrop) {
             backdrop.addEventListener('click', function () {
-                document.body.classList.remove('sidebar-open');
+                setSidebarOpen(false);
             });
         }
+
+        if (sidebar) {
+            sidebar.querySelectorAll('a[href]').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    setSidebarOpen(false);
+                });
+            });
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && body.classList.contains('sidebar-open')) {
+                setSidebarOpen(false);
+            }
+        });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth >= 992 && body.classList.contains('sidebar-open')) {
+                setSidebarOpen(false);
+            }
+        });
 
         // Tu dong an flash alert sau 5 giay
         document.querySelectorAll('.alert-auto-dismiss').forEach(function (alertEl) {

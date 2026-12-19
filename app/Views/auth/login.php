@@ -112,11 +112,15 @@ $appCssVersion = filemtime($appCssPath);
             <?php endif; ?>
 
             <header class="auth-heading">
+                <svg class="auth-heading-leaf" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 3.5C12.1 3.5 5 5.6 3.9 11.7c-.6 3.2 2.2 6 5.4 5.4C15.4 16 17.5 8.9 20 3.5Z" fill="currentColor" />
+                    <path d="M4.7 19.3c3.3-4.1 6.7-7.4 11-10.7" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.4" />
+                </svg>
                 <h1 id="login-title">Đăng nhập hệ thống</h1>
                 <p>Nhập tài khoản nhân viên để bắt đầu ca làm việc</p>
             </header>
 
-            <form method="POST" action="<?= e(url('/login')) ?>" autocomplete="off">
+            <form id="loginForm" method="POST" action="<?= e(url('/login')) ?>" autocomplete="off" novalidate>
                 <?= csrf_field() ?>
                 <div class="login-field">
                     <label for="username" class="form-label">
@@ -130,6 +134,9 @@ $appCssVersion = filemtime($appCssPath);
                         <input type="text" class="form-control" id="username" name="username"
                             value="<?= e($oldUsername) ?>" placeholder="VD: admin" autocomplete="username" required autofocus>
                     </div>
+                    <p class="login-validation-error" id="usernameError" role="alert" hidden>
+                        Điền đầy đủ thông tin, không được để trống.
+                    </p>
                 </div>
                 <div class="login-field">
                     <label for="password" class="form-label">
@@ -147,6 +154,9 @@ $appCssVersion = filemtime($appCssPath);
                             <i class="bi bi-eye" aria-hidden="true"></i>
                         </button>
                     </div>
+                    <p class="login-validation-error" id="passwordError" role="alert" hidden>
+                        Điền đầy đủ thông tin, không được để trống.
+                    </p>
                 </div>
                 <button type="submit" class="btn btn-agri auth-submit">
                     <span><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Đăng nhập</span>
@@ -192,8 +202,51 @@ $appCssVersion = filemtime($appCssPath);
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
     (function() {
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const usernameError = document.getElementById('usernameError');
         const pwdInput = document.getElementById('password');
+        const passwordError = document.getElementById('passwordError');
         const toggleBtn = document.getElementById('togglePasswordBtn');
+
+        function clearValidationError(input, error) {
+            error.hidden = true;
+            input.removeAttribute('aria-invalid');
+            input.removeAttribute('aria-describedby');
+        }
+
+        if (loginForm && usernameInput && usernameError && pwdInput && passwordError) {
+            loginForm.addEventListener('submit', function(event) {
+                clearValidationError(usernameInput, usernameError);
+                clearValidationError(pwdInput, passwordError);
+
+                let invalidInput = null;
+                let errorMessage = null;
+                if (usernameInput.value.trim() === '') {
+                    invalidInput = usernameInput;
+                    errorMessage = usernameError;
+                } else if (pwdInput.value === '') {
+                    invalidInput = pwdInput;
+                    errorMessage = passwordError;
+                }
+
+                if (invalidInput && errorMessage) {
+                    event.preventDefault();
+                    errorMessage.hidden = false;
+                    invalidInput.setAttribute('aria-invalid', 'true');
+                    invalidInput.setAttribute('aria-describedby', errorMessage.id);
+                    invalidInput.focus();
+                }
+            });
+
+            usernameInput.addEventListener('input', function() {
+                clearValidationError(usernameInput, usernameError);
+            });
+            pwdInput.addEventListener('input', function() {
+                clearValidationError(pwdInput, passwordError);
+            });
+        }
+
         if (toggleBtn && pwdInput) {
             toggleBtn.addEventListener('click', function() {
                 const isPwd = pwdInput.type === 'password';
@@ -218,8 +271,10 @@ $appCssVersion = filemtime($appCssPath);
 
         document.querySelectorAll('.quick-login-btn').forEach(function(btn) {
             btn.addEventListener('click', function() {
-                document.getElementById('username').value = btn.dataset.username || '';
-                document.getElementById('password').value = 'password';
+                usernameInput.value = btn.dataset.username || '';
+                pwdInput.value = 'password';
+                clearValidationError(usernameInput, usernameError);
+                clearValidationError(pwdInput, passwordError);
             });
         });
     })();

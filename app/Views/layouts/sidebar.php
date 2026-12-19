@@ -48,7 +48,7 @@ $menuSections = [
     ],
 ];
 ?>
-<aside class="app-sidebar">
+<aside class="app-sidebar" id="appSidebar">
     <a href="<?= e(url('/dashboard')) ?>" class="sidebar-brand text-decoration-none text-white">
         <div class="sidebar-brand-icon">
             <i class="bi bi-flower1"></i>
@@ -59,7 +59,7 @@ $menuSections = [
         </div>
     </a>
 
-    <nav class="sidebar-nav">
+    <nav class="sidebar-nav" aria-label="Điều hướng chính">
         <?php foreach ($menuSections as $section): ?>
             <?php
             $visibleItems = array_filter($section['items'], static fn(array $item): bool => can($item['perm']));

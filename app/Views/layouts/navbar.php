@@ -7,8 +7,8 @@ $storeName = $currentUser['store_name'] ?? 'AGRI STORE';
 <header class="app-navbar d-flex align-items-center justify-content-between gap-3">
     <div class="d-flex align-items-center gap-3">
         <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none" id="sidebarToggleBtn"
-            aria-label="Mở menu">
-            <i class="bi bi-list fs-5"></i>
+            aria-label="Mở menu" aria-controls="appSidebar" aria-expanded="false">
+            <i class="bi bi-list fs-5" aria-hidden="true"></i>
         </button>
         <div>
             <h1 class="h6 mb-0 fw-bold text-dark"><?= e($pageTitle ?? 'Tổng quan') ?></h1>

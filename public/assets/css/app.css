@@ -585,6 +585,28 @@ body {
     content: "";
 }
 
+.auth-heading-leaf {
+    position: absolute;
+    top: -16px;
+    left: -11px;
+    width: 26px;
+    height: 26px;
+    color: #43b879;
+    transform-origin: 50% 80%;
+    animation: auth-leaf-sway 2.8s ease-in-out infinite;
+}
+
+@keyframes auth-leaf-sway {
+    0%,
+    100% {
+        transform: rotate(-18deg);
+    }
+
+    50% {
+        transform: rotate(16deg) translateY(-2px);
+    }
+}
+
 .auth-heading h1 {
     margin: 0 0 5px;
     color: #104c3e;
@@ -597,6 +619,12 @@ body {
     margin: 0;
     color: #68778b;
     font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-heading-leaf {
+        animation: none;
+    }
 }
 
 .login-field .form-label {
@@ -616,6 +644,14 @@ body {
 
 .login-field+.login-field {
     margin-top: 20px;
+}
+
+.login-validation-error {
+    margin: 6px 0 0;
+    color: #dc3545;
+    font-size: 12px;
+    font-style: italic;
+    font-weight: 500;
 }
 
 .modern-input {
@@ -1298,4 +1334,98 @@ body {
     border-radius: 50%;
     background-color: #6ee7b7;
     flex-shrink: 0;
+}
+
+@media (max-width: 767.98px) {
+    .app-content {
+        padding: 1rem 0.75rem;
+    }
+
+    .app-content .card,
+    .app-content .card-body,
+    .app-content [class*="col-"] {
+        min-width: 0;
+    }
+
+    .app-content .card-body {
+        padding: 0.875rem;
+    }
+
+    .app-content .card-header,
+    .app-content .card-footer {
+        padding: 0.75rem 0.875rem;
+    }
+
+    .app-content .card-header.d-flex,
+    .app-content .card-footer.d-flex,
+    .app-content > .d-flex,
+    .app-content .d-flex.justify-content-between {
+        flex-wrap: wrap;
+        gap: 0.625rem;
+    }
+
+    .app-content .table-responsive {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+    }
+
+    .app-content .form-control,
+    .app-content .form-select {
+        min-height: 44px;
+    }
+
+    .app-content .btn {
+        min-height: 40px;
+    }
+
+    .app-content .btn-sm {
+        min-height: 38px;
+    }
+
+    .app-content .form-check-input {
+        width: 1.15em;
+        height: 1.15em;
+    }
+
+    .app-content .pagination {
+        max-width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .app-content .pagination .page-link {
+        display: flex;
+        min-width: 40px;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .app-content .nav-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .app-content .modal-dialog {
+        margin: 0.5rem;
+    }
+
+    .app-content .modal-body {
+        max-height: calc(100vh - 12rem);
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+    }
+
+    .app-content .modal-footer {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .app-content .modal-footer > * {
+        margin: 0;
+    }
 }

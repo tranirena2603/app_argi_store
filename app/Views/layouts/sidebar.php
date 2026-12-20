@@ -43,6 +43,7 @@ $menuSections = [
             ['label' => 'Quản lý nhân viên', 'icon' => 'bi-person-badge', 'path' => '/users', 'perm' => 'users.manage'],
             ['label' => 'Phân quyền vai trò', 'icon' => 'bi-shield-lock', 'path' => '/roles', 'perm' => 'roles.manage'],
             ['label' => 'Cài đặt hệ thống', 'icon' => 'bi-gear', 'path' => '/settings', 'perm' => 'settings.manage'],
+            ['label' => 'Database Explorer', 'icon' => 'bi-database-gear', 'path' => '/database', 'perm' => 'database.explorer'],
             ['label' => 'Nhật ký hoạt động', 'icon' => 'bi-clock-history', 'path' => '/audit-logs', 'perm' => 'audit.view'],
         ],
     ],

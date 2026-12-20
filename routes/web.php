@@ -8,6 +8,7 @@ use App\Controllers\CashController;
 use App\Controllers\CategoryController;
 use App\Controllers\CustomerController;
 use App\Controllers\DashboardController;
+use App\Controllers\DatabaseExplorerController;
 use App\Controllers\DebtController;
 use App\Controllers\ExpenseController;
 use App\Controllers\InventoryController;
@@ -149,5 +150,13 @@ $router->post('/settings', [SettingController::class, 'update'], ['auth', 'permi
 $router->post('/settings/backup', [SettingController::class, 'backup'], ['auth', 'permission:settings.manage']);
 $router->post('/settings/backups/{filename}/delete', [SettingController::class, 'deleteBackup'], ['auth', 'permission:settings.manage']);
 $router->get('/settings/backups/{filename}', [SettingController::class, 'downloadBackup'], ['auth', 'permission:settings.manage']);
+
+// Database Explorer: chi danh cho admin va su dung ket noi MySQL chi doc rieng
+$router->get('/database', [DatabaseExplorerController::class, 'index'], ['auth', 'role:admin']);
+$router->get('/api/database/tables', [DatabaseExplorerController::class, 'tables'], ['auth', 'role:admin']);
+$router->get('/api/database/structure/{table}', [DatabaseExplorerController::class, 'structure'], ['auth', 'role:admin']);
+$router->get('/api/database/browse/{table}', [DatabaseExplorerController::class, 'browse'], ['auth', 'role:admin']);
+$router->get('/api/database/history', [DatabaseExplorerController::class, 'history'], ['auth', 'role:admin']);
+$router->post('/api/database/query', [DatabaseExplorerController::class, 'query'], ['auth', 'role:admin']);
 
 $router->get('/audit-logs', [AuditLogController::class, 'index'], ['auth', 'permission:audit.view']);

@@ -16,6 +16,9 @@ $pageTitle = isset($pageTitle) && $pageTitle !== '' ? $pageTitle . ' | ' . $appN
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="<?= e(asset('assets/css/app.css') . '?v=' . filemtime(__DIR__ . '/../../../public/assets/css/app.css')) ?>" rel="stylesheet">
     <link href="<?= e(asset('assets/css/typography.css') . '?v=' . filemtime(__DIR__ . '/../../../public/assets/css/typography.css')) ?>" rel="stylesheet">
+    <?php if (!empty($pageStyles)): ?>
+        <?= $pageStyles ?>
+    <?php endif; ?>
 </head>
 <body>
 <div class="app-wrapper">

@@ -66,6 +66,51 @@ body {
     padding: 0.75rem 0.75rem 1.5rem;
 }
 
+.sidebar-search {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0.65rem 0.75rem 0;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid rgba(209, 250, 229, 0.2);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.12);
+    color: rgba(209, 250, 229, 0.72);
+}
+
+.sidebar-search:focus-within {
+    border-color: rgba(134, 239, 172, 0.7);
+    box-shadow: 0 0 0 2px rgba(134, 239, 172, 0.12);
+}
+
+.sidebar-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #ecfdf5;
+    font: inherit;
+    font-size: 0.8rem;
+}
+
+.sidebar-search input::placeholder {
+    color: rgba(209, 250, 229, 0.6);
+}
+
+.sidebar-nav-section[hidden],
+.sidebar-link[hidden],
+.sidebar-empty[hidden] {
+    display: none !important;
+}
+
+.sidebar-empty {
+    padding: 0.75rem;
+    color: rgba(209, 250, 229, 0.7);
+    font-size: 0.8rem;
+}
+
 .sidebar-nav::-webkit-scrollbar {
     width: 5px;
 }

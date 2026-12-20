@@ -101,8 +101,43 @@
         const toggleBtn = document.getElementById('sidebarToggleBtn');
         const backdrop = document.getElementById('sidebarBackdrop');
         const sidebar = document.getElementById('appSidebar');
+        const menuSearch = document.getElementById('sidebarMenuSearch');
+        const menuEmpty = document.getElementById('sidebarMenuEmpty');
         const body = document.body;
         let previousBodyOverflow = null;
+
+        if (menuSearch && sidebar && menuEmpty) {
+            const menuSections = Array.from(sidebar.querySelectorAll('.sidebar-nav-section'));
+            const normalizeSearchText = function (value) {
+                return value.normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .replace(/đ/g, 'd')
+                    .replace(/Đ/g, 'd')
+                    .toLowerCase();
+            };
+
+            menuSearch.addEventListener('input', function () {
+                const term = normalizeSearchText(menuSearch.value.trim());
+                let visibleCount = 0;
+
+                menuSections.forEach(function (section) {
+                    const links = Array.from(section.querySelectorAll('.sidebar-link'));
+                    let sectionVisibleCount = 0;
+
+                    links.forEach(function (link) {
+                        const label = link.querySelector('span');
+                        const visible = term === '' || normalizeSearchText(label.textContent).includes(term);
+                        link.hidden = !visible;
+                        if (visible) sectionVisibleCount++;
+                    });
+
+                    section.hidden = sectionVisibleCount === 0;
+                    visibleCount += sectionVisibleCount;
+                });
+
+                menuEmpty.hidden = visibleCount > 0;
+            });
+        }
 
         function setSidebarOpen(isOpen) {
             if (isOpen) {

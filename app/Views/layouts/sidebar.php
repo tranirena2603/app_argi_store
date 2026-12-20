@@ -60,7 +60,13 @@ $menuSections = [
         </div>
     </a>
 
-    <nav class="sidebar-nav" aria-label="Điều hướng chính">
+    <label class="sidebar-search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" id="sidebarMenuSearch" placeholder="Lọc chức năng..."
+               aria-label="Lọc chức năng hệ thống" aria-controls="sidebarNav" autocomplete="off">
+    </label>
+
+    <nav class="sidebar-nav" id="sidebarNav" aria-label="Điều hướng chính">
         <?php foreach ($menuSections as $section): ?>
             <?php
             $visibleItems = array_filter($section['items'], static fn(array $item): bool => can($item['perm']));
@@ -68,15 +74,20 @@ $menuSections = [
                 continue;
             }
             ?>
-            <div class="sidebar-section-title"><?= e($section['title']) ?></div>
-            <?php foreach ($visibleItems as $item): ?>
-                <a href="<?= e(url($item['path'])) ?>"
-                   class="sidebar-link <?= is_active_route($item['path']) ? 'active' : '' ?>">
-                    <i class="bi <?= e($item['icon']) ?>"></i>
-                    <span><?= e($item['label']) ?></span>
-                </a>
-            <?php endforeach; ?>
+            <div class="sidebar-nav-section">
+                <div class="sidebar-section-title"><?= e($section['title']) ?></div>
+                <?php foreach ($visibleItems as $item): ?>
+                    <a href="<?= e(url($item['path'])) ?>"
+                       class="sidebar-link <?= is_active_route($item['path']) ? 'active' : '' ?>">
+                        <i class="bi <?= e($item['icon']) ?>"></i>
+                        <span><?= e($item['label']) ?></span>
+                    </a>
+                <?php endforeach; ?>
+            </div>
         <?php endforeach; ?>
+        <div class="sidebar-empty" id="sidebarMenuEmpty" role="status" hidden>
+            Không tìm thấy chức năng phù hợp.
+        </div>
     </nav>
 </aside>
 <div class="app-main">

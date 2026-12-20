@@ -147,6 +147,7 @@ $router->post('/roles/{id}/permissions', [RoleController::class, 'updatePermissi
 $router->get('/settings', [SettingController::class, 'index'], ['auth', 'permission:settings.manage']);
 $router->post('/settings', [SettingController::class, 'update'], ['auth', 'permission:settings.manage']);
 $router->post('/settings/backup', [SettingController::class, 'backup'], ['auth', 'permission:settings.manage']);
+$router->post('/settings/backups/{filename}/delete', [SettingController::class, 'deleteBackup'], ['auth', 'permission:settings.manage']);
 $router->get('/settings/backups/{filename}', [SettingController::class, 'downloadBackup'], ['auth', 'permission:settings.manage']);
 
 $router->get('/audit-logs', [AuditLogController::class, 'index'], ['auth', 'permission:audit.view']);

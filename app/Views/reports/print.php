@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="<?= e(asset('assets/css/typography.css') . '?v=' . filemtime(PUBLIC_PATH . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'css' . DIRECTORY_SEPARATOR . 'typography.css')) ?>" rel="stylesheet">
     <style>
-        body { font-family: Arial, sans-serif; font-size: 13px; color: #111; }
         @media screen and (max-width: 767.98px) {
             body { padding: 0.75rem !important; }
             .container { padding-right: 0.25rem; padding-left: 0.25rem; }

@@ -102,4 +102,21 @@ class SettingController extends Controller
         readfile($fullPath);
         exit;
     }
+
+    public function deleteBackup(string $filename): void
+    {
+        $user = auth_user();
+        $userId = (int) ($user['id'] ?? 1);
+        $safeName = basename($filename);
+
+        try {
+            (new Setting())->deleteBackup($safeName);
+            AuditLogger::log('delete', 'database_backup', null, ['file' => $safeName], null, $userId);
+            Session::setFlash('success', 'Đã xóa file sao lưu: ' . $safeName);
+        } catch (Throwable $e) {
+            Session::setFlash('danger', 'Không thể xóa file sao lưu: ' . $e->getMessage());
+        }
+
+        $this->redirect('/settings');
+    }
 }

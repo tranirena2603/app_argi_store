@@ -134,4 +134,20 @@ class Setting extends Model
         }
         return $list;
     }
+
+    public function deleteBackup(string $filename): void
+    {
+        if (basename($filename) !== $filename || !preg_match('/^[a-zA-Z0-9_.-]+\.sql$/D', $filename)) {
+            throw new \InvalidArgumentException('Tên tệp sao lưu không hợp lệ.');
+        }
+
+        $backupDir = defined('BACKUP_PATH') ? BACKUP_PATH : dirname(__DIR__, 2) . '/storage/backups';
+        $fullPath = $backupDir . DIRECTORY_SEPARATOR . $filename;
+        if (!is_file($fullPath)) {
+            throw new \RuntimeException('Không tìm thấy file sao lưu.');
+        }
+        if (!unlink($fullPath)) {
+            throw new \RuntimeException('Không thể xóa file sao lưu.');
+        }
+    }
 }

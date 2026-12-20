@@ -85,7 +85,7 @@
                     <tr>
                         <th>Tên file</th>
                         <th>Dung lượng</th>
-                        <th class="text-end">Tải về</th>
+                        <th class="text-end">Thao tác</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -100,9 +100,18 @@
                                 </td>
                                 <td><?= e(number_format($bk['size'] / 1024, 1)) ?> KB</td>
                                 <td class="text-end">
-                                    <a href="<?= e(url('/settings/backups/' . urlencode($bk['name']))) ?>" class="btn btn-sm btn-outline-primary">
+                                    <a href="<?= e(url('/settings/backups/' . urlencode($bk['name']))) ?>"
+                                       class="btn btn-sm btn-outline-primary" title="Tải bản sao lưu" aria-label="Tải bản sao lưu <?= e($bk['name']) ?>">
                                         <i class="bi bi-download"></i>
                                     </a>
+                                    <form method="POST" action="<?= e(url('/settings/backups/' . urlencode($bk['name']) . '/delete')) ?>"
+                                          class="d-inline" onsubmit="return confirm('Bạn có chắc chắn muốn xóa bản sao lưu này? Thao tác này không thể hoàn tác.');">
+                                        <?= csrf_field() ?>
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                title="Xóa bản sao lưu" aria-label="Xóa bản sao lưu <?= e($bk['name']) ?>">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

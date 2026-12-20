@@ -32,18 +32,18 @@ $storeName = $currentUser['store_name'] ?? 'AGRI STORE';
                 data-bs-toggle="dropdown" aria-expanded="false">
                 <span
                     class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center fw-bold"
-                    style="width: 28px; height: 28px; font-size: 0.78rem;">
+                    style="width: 28px; height: 28px;">
                     <?= e(mb_strtoupper(mb_substr($fullName, 0, 1, 'UTF-8'), 'UTF-8')) ?>
                 </span>
                 <span class="text-start d-none d-md-inline">
-                    <span class="d-block fw-semibold lh-1" style="font-size: 0.82rem;"><?= e($fullName) ?></span>
-                    <small class="text-muted" style="font-size: 0.7rem;"><?= e($roleLabel) ?></small>
+                    <span class="navbar-user-name d-block"><?= e($fullName) ?></span>
+                    <small class="navbar-user-role text-muted"><?= e($roleLabel) ?></small>
                 </span>
             </button>
             <ul class="dropdown-menu dropdown-menu-end shadow-sm">
                 <li class="px-3 py-2 border-bottom">
                     <div class="fw-semibold small"><?= e($fullName) ?></div>
-                    <div class="text-muted" style="font-size: 0.75rem;">
+                    <div class="text-muted">
                         @<?= e($currentUser['username'] ?? '') ?> · <?= e($roleLabel) ?>
                     </div>
                 </li>

@@ -55,7 +55,7 @@ $menuSections = [
         </div>
         <div>
             <div class="fw-bold lh-sm fs-6">AGRI STORE</div>
-            <small class="text-white-50" style="font-size: 0.72rem;">Vật tư Nông nghiệp</small>
+            <small class="text-white-50">Vật tư Nông nghiệp</small>
         </div>
     </a>
 

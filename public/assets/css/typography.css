@@ -1,0 +1,319 @@
+:root {
+    --agri-font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    --agri-text-primary: #1f2937;
+    --agri-text-secondary: #6b7280;
+    --agri-text-heading: #111827;
+
+    --agri-font-size-h1: 24px;
+    --agri-font-size-h2: 20px;
+    --agri-font-size-h3: 16px;
+    --agri-font-size-body: 14px;
+    --agri-font-size-body-small: 13px;
+    --agri-font-size-caption: 12px;
+    --agri-font-size-sidebar-section: 11px;
+
+    --agri-font-weight-regular: 400;
+    --agri-font-weight-medium: 500;
+    --agri-font-weight-semibold: 600;
+    --agri-font-weight-bold: 700;
+
+    --agri-line-height-h1: 32px;
+    --agri-line-height-h2: 28px;
+    --agri-line-height-h3: 24px;
+    --agri-line-height-body: 22px;
+    --agri-line-height-body-small: 20px;
+    --agri-line-height-caption: 16px;
+
+    --bs-body-font-family: var(--agri-font-family);
+    --bs-body-font-size: var(--agri-font-size-body);
+    --bs-body-line-height: var(--agri-line-height-body);
+    --bs-body-color: var(--agri-text-primary);
+    --bs-heading-color: var(--agri-text-heading);
+    --bs-secondary-color: var(--agri-text-secondary);
+}
+
+html,
+body {
+    font-family: var(--agri-font-family);
+}
+
+body {
+    color: var(--agri-text-primary);
+    font-size: var(--agri-font-size-body);
+    font-weight: var(--agri-font-weight-regular);
+    line-height: var(--agri-line-height-body);
+    letter-spacing: 0;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+.app-navbar h1 {
+    color: var(--agri-text-heading);
+    font-size: var(--agri-font-size-h1);
+    font-weight: var(--agri-font-weight-semibold);
+    line-height: var(--agri-line-height-h1);
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    color: var(--agri-text-heading);
+    font-size: var(--agri-font-size-h2);
+    font-weight: var(--agri-font-weight-semibold);
+    line-height: var(--agri-line-height-h2);
+    letter-spacing: -0.01em;
+}
+
+h3,
+h4,
+h5,
+h6 {
+    color: var(--agri-text-heading);
+    font-size: var(--agri-font-size-h3);
+    font-weight: var(--agri-font-weight-semibold);
+    line-height: var(--agri-line-height-h3);
+}
+
+.app-content h1,
+.app-content h2,
+.app-content h3,
+.app-content h4,
+.app-content h5,
+.app-content h6,
+h1.fw-bold,
+h2.fw-bold,
+h3.fw-bold,
+h4.fw-bold,
+h5.fw-bold,
+h6.fw-bold {
+    font-weight: var(--agri-font-weight-semibold);
+}
+
+.app-content h1.h3,
+.app-content h1.h6 {
+    font-size: var(--agri-font-size-h1);
+    line-height: var(--agri-line-height-h1);
+}
+
+.app-content h2.h4 {
+    font-size: var(--agri-font-size-h1);
+    font-weight: var(--agri-font-weight-semibold);
+    line-height: var(--agri-line-height-h1);
+}
+
+.modal-title {
+    color: var(--agri-text-heading);
+    font-size: var(--agri-font-size-h2);
+    font-weight: var(--agri-font-weight-semibold);
+    line-height: var(--agri-line-height-h2);
+    letter-spacing: 0;
+}
+
+.auth-heading h1 {
+    color: var(--agri-text-heading);
+    font-size: var(--agri-font-size-h1);
+    font-weight: var(--agri-font-weight-semibold);
+    line-height: var(--agri-line-height-h1);
+    letter-spacing: 0;
+}
+
+p,
+li,
+dd,
+dt {
+    line-height: var(--agri-line-height-body);
+}
+
+small,
+.small,
+.app-footer,
+.auth-heading p,
+.auth-alert,
+.auth-attempts-remaining {
+    color: var(--agri-text-secondary);
+    font-size: var(--agri-font-size-body-small);
+    line-height: var(--agri-line-height-body-small);
+}
+
+.caption,
+.sidebar-section-title,
+.navbar-user-role {
+    font-size: var(--agri-font-size-caption);
+    font-weight: var(--agri-font-weight-medium);
+    line-height: var(--agri-line-height-caption);
+}
+
+.sidebar-link {
+    font-size: var(--agri-font-size-body);
+    font-weight: var(--agri-font-weight-medium);
+    line-height: var(--agri-line-height-body-small);
+}
+
+.sidebar-link.active {
+    font-weight: var(--agri-font-weight-medium);
+}
+
+.sidebar-section-title {
+    font-size: var(--agri-font-size-sidebar-section);
+    font-weight: var(--agri-font-weight-semibold);
+}
+
+.navbar-user-name {
+    font-size: var(--agri-font-size-body-small);
+    font-weight: var(--agri-font-weight-medium);
+    line-height: var(--agri-line-height-body-small);
+}
+
+.table {
+    color: var(--agri-text-primary);
+}
+
+.table thead th {
+    font-size: var(--agri-font-size-caption);
+    font-weight: var(--agri-font-weight-semibold);
+    line-height: 18px;
+}
+
+.table tbody td {
+    font-size: var(--agri-font-size-body);
+    font-weight: var(--agri-font-weight-regular);
+    line-height: var(--agri-line-height-body);
+}
+
+.table td,
+.table th,
+.tabular-nums,
+.numeric,
+.amount,
+.quantity,
+code,
+.font-monospace,
+input[type="number"] {
+    font-variant-numeric: tabular-nums;
+}
+
+.form-label,
+.login-field .form-label {
+    color: var(--agri-text-primary);
+    font-size: var(--agri-font-size-body-small);
+    font-weight: var(--agri-font-weight-medium);
+    line-height: var(--agri-line-height-body-small);
+}
+
+.form-control,
+.form-select,
+.input-group-text,
+.modern-input .form-control {
+    font-family: var(--agri-font-family);
+    font-size: var(--agri-font-size-body);
+    font-weight: var(--agri-font-weight-regular);
+    line-height: 20px;
+}
+
+.btn,
+.btn-sm,
+.auth-submit,
+.login-submit {
+    font-family: var(--agri-font-family);
+    font-size: var(--agri-font-size-body);
+    font-weight: var(--agri-font-weight-semibold);
+    line-height: 20px;
+    letter-spacing: 0;
+}
+
+.modal-title {
+    line-height: var(--agri-line-height-h2);
+}
+
+.dropdown-menu,
+.dropdown-item,
+.alert,
+.agri-notify-message {
+    font-size: var(--agri-font-size-body);
+    line-height: var(--agri-line-height-body);
+}
+
+.badge {
+    font-size: var(--agri-font-size-caption);
+    font-weight: var(--agri-font-weight-medium);
+    line-height: var(--agri-line-height-caption);
+}
+
+.tooltip,
+.popover,
+.popover-body {
+    font-family: var(--agri-font-family);
+    font-size: var(--agri-font-size-body-small);
+    line-height: var(--agri-line-height-body-small);
+}
+
+.agri-notify-title {
+    font-size: var(--agri-font-size-body);
+    font-weight: var(--agri-font-weight-semibold);
+    line-height: var(--agri-line-height-body);
+}
+
+.auth-hero-copy h2 {
+    color: #fff;
+    font-size: var(--agri-font-size-h2);
+    font-weight: var(--agri-font-weight-semibold);
+    line-height: var(--agri-line-height-h2);
+    letter-spacing: 0;
+}
+
+.auth-hero-copy p {
+    font-size: var(--agri-font-size-body);
+    line-height: var(--agri-line-height-body);
+}
+
+.login-validation-error,
+.auth-lockout-message {
+    font-size: var(--agri-font-size-caption);
+    font-weight: var(--agri-font-weight-medium);
+    line-height: var(--agri-line-height-caption);
+}
+
+.auth-submit {
+    font-size: var(--agri-font-size-body);
+}
+
+.auth-brand-name {
+    font-weight: var(--agri-font-weight-bold);
+}
+
+.auth-brand small,
+.auth-store,
+.auth-store-address,
+.demo-subtitle {
+    font-size: var(--agri-font-size-body-small);
+    line-height: var(--agri-line-height-body-small);
+}
+
+.demo-access-toggle,
+.quick-login-btn {
+    font-size: var(--agri-font-size-body-small);
+    font-weight: var(--agri-font-weight-medium);
+    line-height: var(--agri-line-height-body-small);
+}
+
+.demo-access-heading p,
+.demo-access-heading code {
+    font-size: var(--agri-font-size-caption);
+    line-height: var(--agri-line-height-caption);
+}
+
+.demo-title {
+    font-size: var(--agri-font-size-body);
+    font-weight: var(--agri-font-weight-semibold);
+    line-height: var(--agri-line-height-body);
+}
+
+@media (max-width: 575.98px) {
+    .auth-heading h1 {
+        font-size: var(--agri-font-size-h1);
+    }
+
+    .auth-hero-copy h2 {
+        font-size: var(--agri-font-size-h2);
+    }
+}

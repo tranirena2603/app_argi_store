@@ -32,6 +32,68 @@
         formatMoney: function (value) {
             const num = Number(value || 0);
             return new Intl.NumberFormat('vi-VN').format(Math.round(num)) + ' ₫';
+        },
+
+        notify: function (message, type = 'warning') {
+            const allowedTypes = ['success', 'danger', 'warning', 'info'];
+            const notifyType = allowedTypes.includes(type) ? type : 'info';
+            const icons = {
+                success: 'bi-check-circle-fill',
+                danger: 'bi-exclamation-triangle-fill',
+                warning: 'bi-exclamation-circle-fill',
+                info: 'bi-info-circle-fill'
+            };
+            const titles = {
+                success: 'Thành công',
+                danger: 'Có lỗi xảy ra',
+                warning: 'Cảnh báo',
+                info: 'Thông báo'
+            };
+
+            let overlay = document.getElementById('agriNotifyOverlay');
+            if (!overlay) {
+                overlay = document.createElement('div');
+                overlay.id = 'agriNotifyOverlay';
+                overlay.className = 'agri-notify-overlay';
+                overlay.setAttribute('role', 'presentation');
+                document.body.appendChild(overlay);
+            }
+
+            const alert = document.createElement('div');
+            alert.className = 'agri-notify agri-notify-' + notifyType;
+            alert.setAttribute('role', 'alert');
+            alert.setAttribute('aria-live', 'assertive');
+            alert.innerHTML =
+                '<div class="agri-notify-icon"><i class="bi ' + icons[notifyType] + '"></i></div>' +
+                '<div class="agri-notify-content">' +
+                    '<div class="agri-notify-title">' + titles[notifyType] + '</div>' +
+                    '<div class="agri-notify-message"></div>' +
+                '</div>' +
+                '<button type="button" class="agri-notify-close" aria-label="Đóng">' +
+                    '<i class="bi bi-x-lg"></i>' +
+                '</button>';
+            alert.querySelector('.agri-notify-message').textContent = String(message || '');
+
+            overlay.replaceChildren(alert);
+
+            const close = function () {
+                alert.classList.add('agri-notify-leaving');
+                setTimeout(function () {
+                    alert.remove();
+                    if (!overlay.children.length) {
+                        overlay.classList.remove('agri-notify-visible');
+                    }
+                }, 180);
+            };
+
+            alert.querySelector('.agri-notify-close').addEventListener('click', close);
+            overlay.onclick = function (event) {
+                if (event.target === overlay) close();
+            };
+
+            overlay.classList.add('agri-notify-visible');
+            clearTimeout(overlay._agriNotifyTimer);
+            overlay._agriNotifyTimer = setTimeout(close, 5000);
         }
     };
 
@@ -103,6 +165,21 @@
                     bsAlert.close();
                 }
             }, 5000);
+        });
+
+        // Ngan gui lap lai va giu trang thai nut dong bo tren cac form
+        document.querySelectorAll('form').forEach(function (form) {
+            form.addEventListener('submit', function () {
+                if (form.dataset.submitting === 'true') {
+                    return;
+                }
+
+                form.dataset.submitting = 'true';
+                form.querySelectorAll('button[type="submit"]').forEach(function (button) {
+                    button.disabled = true;
+                    button.setAttribute('aria-busy', 'true');
+                });
+            });
         });
     });
 })();

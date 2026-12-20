@@ -11,7 +11,7 @@
 }
 
 body {
-    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--agri-font-family, 'Inter', 'Segoe UI', Roboto, Arial, sans-serif);
     background-color: var(--agri-body-bg);
     color: #1f2937;
     font-size: 0.925rem;
@@ -76,8 +76,8 @@ body {
 }
 
 .sidebar-section-title {
-    font-size: 0.7rem;
-    font-weight: 700;
+    font-size: var(--agri-font-size-sidebar-section, 11px);
+    font-weight: var(--agri-font-weight-semibold, 600);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: rgba(209, 250, 229, 0.55);
@@ -145,7 +145,7 @@ body {
     background-color: #ffffff;
     border-top: 1px solid #e5e7eb;
     padding: 0.85rem 1.5rem;
-    font-size: 0.82rem;
+    font-size: var(--agri-font-size-body-small, 13px);
     color: #6b7280;
 }
 
@@ -208,64 +208,200 @@ body {
     color: #0f766e;
 }
 
-/* Nút đăng nhập */
+/* Dong bo kich thuoc va gia tri truc quan cho tat ca nut */
+.btn {
+    min-height: 38px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    line-height: 1.25;
+    transition: background-color 0.15s ease, border-color 0.15s ease,
+        color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.btn-sm {
+    min-height: 32px;
+    padding: 0.35rem 0.55rem;
+    border-radius: 7px;
+    font-size: 0.875rem;
+}
+
+.btn i {
+    font-size: 1em;
+    line-height: 1;
+}
+
+.btn-agri,
+.btn-success,
+.btn-primary {
+    border: 1px solid transparent;
+}
+
 .btn-agri {
     background: linear-gradient(135deg, #208a40 0%, #06561c 100%);
     color: #ffffff;
-    border: none;
-    border-radius: 9px;
-    padding: 12px 20px !important;
-
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-
-    box-shadow: 0 3px 8px rgba(15, 81, 50, 0.18);
-
-    transition: all 0.25s ease;
-}
-
-/* Hover */
-.btn-agri:hover {
-    background: linear-gradient(135deg, #21834f 0%, #17613b 100%);
-    color: #ffffff;
-
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(15, 81, 50, 0.25);
-}
-
-/* Khi nhấn */
-.btn-agri:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 5px rgba(15, 81, 50, 0.2);
-}
-
-/* Focus */
-.btn-agri:focus-visible {
-    outline: 3px solid rgba(33, 131, 79, 0.25);
-    outline-offset: 3px;
-}
-
-/* Icon */
-.btn-agri i {
-    font-size: 17px;
-    vertical-align: -1px;
-}
-
-/*
-.btn-agri {
-    background-color: var(--agri-primary);
-    border-color: var(--agri-primary);
-    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 2px 6px rgba(15, 81, 50, 0.16);
 }
 
 .btn-agri:hover,
 .btn-agri:focus {
-    background-color: var(--agri-primary-dark);
-    border-color: var(--agri-primary-dark);
-    color: #fff;
+    background: linear-gradient(135deg, #21834f 0%, #17613b 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 10px rgba(15, 81, 50, 0.22);
 }
-*/
+
+.btn-agri:active {
+    background: #17613b;
+    color: #ffffff;
+    border-color: #17613b;
+    transform: translateY(1px);
+    box-shadow: 0 1px 3px rgba(15, 81, 50, 0.18);
+}
+
+.btn-agri:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid rgba(33, 131, 79, 0.22);
+    outline-offset: 2px;
+}
+
+.btn:disabled,
+.btn.disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.agri-notify-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    background: rgba(15, 46, 31, 0.18);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+.agri-notify-overlay.agri-notify-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.agri-notify {
+    width: min(460px, calc(100vw - 2.5rem));
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 32px;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+    padding: 1rem;
+    border: 1px solid #a7d7b7;
+    border-radius: 14px;
+    background: #f3fbf6;
+    color: #14532d;
+    box-shadow: 0 18px 48px rgba(15, 46, 31, 0.24);
+    transform: translateY(8px) scale(0.98);
+    transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.agri-notify-overlay.agri-notify-visible .agri-notify {
+    transform: translateY(0) scale(1);
+}
+
+.agri-notify-leaving {
+    opacity: 0;
+    transform: translateY(5px) scale(0.98);
+}
+
+.agri-notify-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 1.55rem;
+}
+
+.agri-notify-title {
+    margin-bottom: 0.15rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.agri-notify-message {
+    color: #374151;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.agri-notify-close {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #52705d;
+}
+
+.agri-notify-close:hover {
+    background: #dcfce7;
+    color: #14532d;
+}
+
+.agri-notify-warning {
+    border-color: #e5c56e;
+    background: #fffaf0;
+    color: #8a6508;
+}
+
+.agri-notify-warning .agri-notify-icon {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.agri-notify-danger {
+    border-color: #f0aaa6;
+    background: #fff5f5;
+    color: #991b1b;
+}
+
+.agri-notify-danger .agri-notify-icon {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.agri-notify-success {
+    border-color: #86cfa1;
+    background: #f3fbf6;
+    color: #166534;
+}
+
+.agri-notify-info {
+    border-color: #9dc7dd;
+    background: #f3f9fc;
+    color: #1e5e7a;
+}
+
+.agri-notify-info .agri-notify-icon {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
 .table> :not(caption)>*>* {
     padding: 0.7rem 0.85rem;
     vertical-align: middle;
@@ -383,7 +519,7 @@ body {
 .auth-brand-name {
     color: #fff;
     font-size: 30px;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.04em;
     line-height: 1.1;
 }
@@ -406,7 +542,7 @@ body {
     margin: 0 0 16px;
     color: #fff;
     font-size: clamp(24px, 2.45vw, 31px);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.28;
 }
 
@@ -552,7 +688,7 @@ body {
     margin: 0 3px;
     color: #f0002e;
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1;
     vertical-align: baseline;
 }
@@ -610,8 +746,8 @@ body {
 .auth-heading h1 {
     margin: 0 0 5px;
     color: #104c3e;
-    font-size: 25px;
-    font-weight: 800;
+    font-size: var(--agri-font-size-h1, 24px);
+    font-weight: var(--agri-font-weight-semibold, 600);
     letter-spacing: -0.035em;
 }
 
@@ -1377,11 +1513,11 @@ body {
     }
 
     .app-content .btn {
-        min-height: 40px;
+        min-height: 38px;
     }
 
     .app-content .btn-sm {
-        min-height: 38px;
+        min-height: 34px;
     }
 
     .app-content .form-check-input {

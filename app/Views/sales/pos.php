@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const prod = productsCache.find(p => String(p.id) === String(productId));
         if (!prod) return;
         if (Number(prod.available_stock || 0) <= 0) {
-            alert('Sản phẩm "' + prod.name + '" đã hết tồn kho khả dụng tại kho này.');
+            AgriApp.notify('Sản phẩm "' + prod.name + '" đã hết tồn kho khả dụng tại kho này.', 'warning');
             return;
         }
         let unit = null;
@@ -428,7 +428,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     document.getElementById('posCheckoutBtn').addEventListener('click', async function () {
         if (cart.length === 0) {
-            alert('Giỏ hàng đang trống!');
+            AgriApp.notify('Giỏ hàng đang trống!', 'warning');
             return;
         }
         const btn = this;
@@ -462,7 +462,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
             if (!res.success) {
-                alert(res.message || 'Thanh toán thất bại.');
+                AgriApp.notify(res.message || 'Thanh toán thất bại.', 'danger');
                 return;
             }
 
